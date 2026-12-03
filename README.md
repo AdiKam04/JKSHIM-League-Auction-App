@@ -18,9 +18,9 @@ A desktop-ready cricket league auction manager for organising student and alumni
 
 ## Run in a browser
 
-Open `index.html` in a modern browser. Data is stored locally in that browser profile. Keep JSON backups before clearing browser data or moving to another computer.
+Run `npm install` once in the project folder, then open `index.html` in a modern browser. Data is stored locally in that browser profile. Keep JSON backups before clearing browser data or moving to another computer.
 
-Excel export uses SheetJS from a public CDN and therefore requires an internet connection when the library is not cached.
+Excel export uses a locally installed copy of SheetJS (bundled as an application dependency). The packaged desktop application does not need an internet connection for Excel export. For direct browser use from this source folder, run `npm install` once so the local SheetJS file is present; after that, the app can be used offline.
 
 ## Linux (Fedora and other distributions)
 
@@ -80,9 +80,13 @@ cricket-league-auction/
 └── build-windows.bat
 ```
 
-## Credits
+## Credits and acknowledgements
 
-Created by Aditya Kamath.
+- **Project creator and maintainer:** Aditya Kamath.
+- **AI development assistance:** Claude by Anthropic was used as an AI assistant during development and documentation. Product direction, requirements, review, and release decisions remain with the project creator.
+- **Excel support:** SheetJS Community Edition (`xlsx`), installed locally as a project dependency.
+
+The Claude acknowledgement is a contribution note, not a claim that Anthropic or Claude owns, sponsors, or officially endorses this project.
 
 ## License
 

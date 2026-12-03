@@ -1,6 +1,6 @@
 {
   "name": "cricket-league-auction",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A desktop-ready cricket league auction manager for student and alumni teams.",
   "main": "main.js",
   "author": "Aditya Kamath",
@@ -19,16 +19,32 @@
   "build": {
     "appId": "in.adityakamath.cricketleagueauction",
     "productName": "Cricket League Auction",
-    "directories": { "output": "dist" },
-    "files": ["index.html", "main.js", "package.json"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json",
+      "node_modules/xlsx/**/*"
+    ],
     "asar": true,
-    "win": { "target": ["nsis"] },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     },
-    "linux": { "category": "Office" }
+    "linux": {
+      "category": "Office"
+    }
+  },
+  "dependencies": {
+    "xlsx": "0.18.5"
   }
 }
