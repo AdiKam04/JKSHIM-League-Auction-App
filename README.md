@@ -33,33 +33,6 @@ chmod +x run.sh
 
 The script installs project dependencies on first launch and starts the desktop application. This is the Linux `.sh` launcher requested for this project.
 
-## Build the Windows EXE installer
-
-On a Windows computer with Node.js LTS installed, open the project folder in PowerShell or Command Prompt and run:
-
-```powershell
-npm install
-npm run dist:win
-```
-
-Alternatively, double-click `build-windows.bat`. The installer is generated in `dist/` as a Windows setup `.exe`.
-
-The Windows installer should be built on Windows. GitHub Actions can also build it for you: push the repository to GitHub, open **Actions → Build Windows installer**, and run the workflow. Download the generated artifact when the workflow completes.
-
-## GitHub setup (public repository)
-
-Create a **public**, empty repository on GitHub. From this project folder run:
-
-```bash
-git init
-git add .
-git commit -m "Initial release: Cricket League Auction"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/cricket-league-auction.git
-git push -u origin main
-```
-
-Replace `YOUR-USERNAME` with your GitHub username. Do not commit `node_modules/` or `dist/`; they are excluded by `.gitignore`.
 
 ## Data and privacy
 
