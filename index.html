@@ -11,7 +11,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:var(--ht);padding:12px 16px 24px;border-radius:0 0 28px 28px;box-shadow:0 6px 20px rgba(0,0,0,.18);margin-bottom:12px}
-h1{font-size:30px;margin:8px 0 0;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.25)}h2,h3{margin:0 0 8px}
+h1{font-size:clamp(30px,5vw,42px);margin:8px 0 0;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.25)}h2,h3{margin:0 0 8px}
 nav{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto}
 nav button{white-space:nowrap}
 button,input,select{font:inherit;color:inherit}
@@ -35,10 +35,10 @@ main{padding:12px;max-width:900px;margin:auto}
 .sold{text-align:center;border-color:var(--ac)}
 .c{justify-content:center}
 .btn{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;display:inline-block}
-.logo{height:120px;max-width:280px;object-fit:contain;border-radius:12px;display:block;margin:0 auto;filter:drop-shadow(0 0 calc(var(--logo-halo-strength,0) * 1px) var(--logo-halo-color,#70e6a0));transition:filter .2s ease}
+.logo{height:clamp(190px,32vw,260px);max-width:min(82vw,520px);object-fit:contain;border-radius:12px;display:block;margin:0 auto;filter:drop-shadow(0 0 calc(var(--logo-halo-strength,0) * 1px) var(--logo-halo-color,#70e6a0));transition:filter .2s ease}
 #logo{display:inline-block;padding:6px 12px;border-radius:22px}
 #logo .logoph{border-color:var(--ac);box-shadow:0 0 calc(var(--logo-halo-strength,0) * 1px) var(--logo-halo-color,#70e6a0)}
-.logoph{display:inline-block;border:2px dashed currentColor;opacity:.7;border-radius:16px;padding:28px 40px;font-size:14px}
+.logoph{display:inline-block;border:2px dashed currentColor;opacity:.7;border-radius:20px;padding:48px 64px;font-size:18px;min-width:min(300px,78vw);min-height:170px}
 header button,header .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:var(--ht)}
 header button.pri{background:var(--ht);color:var(--hd1);border-color:var(--ht);font-weight:700}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -62,19 +62,24 @@ button{transition:transform .12s,box-shadow .12s}button:hover:not(:disabled){tra
 .av.tl{width:84px;height:84px;border:4px solid var(--ac);box-shadow:0 0 0 3px var(--card),0 4px 12px rgba(0,0,0,.25)}
 .pos{width:56px;text-align:center;padding:8px 4px}
 .drawer{display:flex;flex-direction:column}
-.credit{margin-top:auto;padding-top:14px;border-top:1px solid var(--bd);text-align:center;font-size:12px;line-height:1.6;color:var(--mut)}.credit a{color:var(--ac)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:19;opacity:0;pointer-events:none;transition:opacity .2s}.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.live-leaderboard-btn{position:fixed;right:16px;bottom:16px;z-index:15;box-shadow:0 6px 22px rgba(0,0,0,.25);border-radius:999px;padding:12px 17px;font-weight:750}
+.lb-overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.58);display:grid;place-items:center;padding:16px}.lb-panel{width:min(680px,100%);max-height:85vh;overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:0 15px 50px rgba(0,0,0,.35)}
+.auction-footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px;padding:14px;border-top:1px solid var(--bd)}.start-card{text-align:center;padding:22px}.start-btn{font-size:20px;font-weight:800;padding:15px 34px;min-width:min(280px,90%);border-radius:14px;letter-spacing:.5px}.credit{margin-top:auto;padding-top:14px;border-top:1px solid var(--bd);text-align:center;font-size:12px;line-height:1.6;color:var(--mut)}.credit a{color:var(--ac)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:10px;display:none;z-index:9}
 </style></head>
 <body>
-<header><div class="top"><button onclick="openSet()">⚙ Settings</button><div class="row"><button onclick="bak()">Backup</button><label class="btn">Restore<input type="file" accept=".json" hidden onchange="rest(this)"></label><button class="pri" onclick="exp()">Export Excel</button></div></div><div class="hero"><label style="cursor:pointer" title="Tap to change logo"><span id="logo"></span><input type="file" accept="image/*" hidden onchange="pic(this,'l')"></label><h1 id="ttl"></h1></div></header>
-<div id="drawer" class="drawer"></div>
+<header><div class="top"><button onclick="openSet()">⚙ Settings</button><div class="row"><button onclick="bak()">Backup</button><label class="btn">Restore<input type="file" accept=".json" hidden onchange="rest(this)"></label></div></div><div class="hero"><label style="cursor:pointer" title="Tap to change logo"><span id="logo"></span><input type="file" accept="image/*" hidden onchange="pic(this,'l')"></label><h1 id="ttl"></h1></div></header>
+<div id="drawerBackdrop" class="drawer-backdrop" onclick="closeSet()"></div><div id="drawer" class="drawer"></div>
+<div id="liveLeaderboard"></div>
 <nav id="nav"></nav>
 <main id="main"></main>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 let S=null;try{S=JSON.parse(localStorage.getItem('auc7'))}catch(e){}
-S=S||{u:1,teams:[],players:[],tab:'home',pool:'player',i:0,step:500000,amt:0,bf:null,flash:null};
+S=S||{u:1,teams:[],players:[],tab:'home',pool:'player',i:0,step:500000,amt:0,bf:null,flash:null,auctionStarted:false,finished:false};
+S.auctionStarted=!!S.auctionStarted||!!(S.tab&&S.tab!=='home')||S.players.some(p=>p.status==='sold'||p.status==='unsold');S.finished=!!S.finished;
 S.flash=null;
 migrate(S);S.live=false;const tmp={t:'',p:''};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -98,7 +103,15 @@ function addPlayer(){const n=$('pn').value.trim();if(!n)return toast('Enter a na
 function del(id){S.players=S.players.filter(p=>p.id!=id);render()}
 function delTeam(id){if(S.players.some(p=>p.team==id))return toast('Release its players first');S.teams=S.teams.filter(t=>t.id!=id);render()}
 function setBal(id,v){tm(id).budget=num(v);render()}
-function go(t){S.tab=t;S.flash=null;render()}
+function go(t){if(t==='results'&&!S.finished)return toast('Finish the auction to view results');S.tab=t;S.flash=null;render()}
+function startAuction(){if(!S.teams.length)return toast('Add at least one team first');if(S.finished)return toast('This auction has already been finished');S.auctionStarted=true;S.tab='auction';S.pool='player';S.i=0;S.flash=null;render()}
+function endAuction(){if(!S.auctionStarted)return; if(!confirm('End this auction and open the final leaderboard? You can still return Home, but bidding will be locked.'))return;S.finished=true;S.live=false;S.flash=null;S.tab='results';render()}
+function resetAuction(){if(!confirm('Start a completely new auction? This permanently clears all teams, players, bids, uploaded logos, title and colour settings from this app. Export results or create a JSON backup first if you want to keep them.'))return;S={u:1,teams:[],players:[],tab:'home',pool:'player',i:0,step:500000,amt:0,bf:null,flash:null,auctionStarted:false,finished:false,logo:null,title:'League Auction',th:{},haloColor:'#70e6a0',haloStrength:18,live:false};tmp.t='';tmp.p='';closeSet();closeLiveLeaderboard();applyTheme();render();toast('Fresh auction workspace ready')}
+function auctionFooter(){return S.finished?'':`<div class="auction-footer"><button onclick="go('home')">⌂ Home</button><button class="danger" onclick="endAuction()">🏁 End auction</button></div>`}
+function showLiveLeaderboard(){const sold=S.players.filter(p=>p.status==='sold').sort((a,b)=>b.price-a.price);const box=$('liveLeaderboard');box.innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeLiveLeaderboard()"><section class="lb-panel"><div class="row" style="justify-content:space-between"><h2>🏆 Live leaderboard</h2><button onclick="closeLiveLeaderboard()">✕ Close</button></div><p class="mut">Break-time view · Auction remains active</p><h3>Highest bids</h3>${sold.slice(0,10).map((p,i)=>`<div class="card row"><b class="rank">${i+1}</b>${av(p.photo,p.name,'sq')}<div style="flex:1;min-width:100px"><b>${esc(p.name)}</b><div class="mut">${esc(p.role||'')}${p.type==='alumni'?' · Alumni':''}</div></div><span>${esc((tm(p.team)||{}).name||'')}</span><b class="price">${L(p.price)}</b></div>`).join('')||none('No players sold yet.')}</section></div>`}
+function closeLiveLeaderboard(){$('liveLeaderboard').innerHTML=''}
+function closeSet(){$('drawer').classList.remove('open');$('drawerBackdrop').classList.remove('open')}
+function removeLogo(){S.logo=null;save();$('logo').innerHTML='<span class="logoph">+ Logo</span>';toast('Logo removed')}
 function setPool(k){S.pool=k;S.i=0;S.flash=null;render()}
 function bump(d){S.amt=Math.max(0,S.amt+d*S.step);render()}
 function sell(tid){const q=queue(),p=q[S.i%q.length],t=tm(tid);if(!p||t.budget<S.amt)return toast('Not enough budget');t.budget-=S.amt;Object.assign(p,{status:'sold',team:tid,price:S.amt});S.flash=p.id;render();confetti()}
@@ -113,13 +126,15 @@ const V={};
 V.home=()=>`<div class="card"><h3>Add team</h3><div class="f"><input id="tn" placeholder="Team name"><input id="tb" inputmode="numeric" placeholder="Budget in ₹ (e.g. 1,00,00,000)" oninput="fmt(this)"></div><div class="row" style="margin:8px 0"><input type="file" accept="image/*" style="flex:1" onchange="pic(this,'t')"><img id="pvt" class="av" style="display:none" alt=""></div><button class="pri" onclick="addTeam()">Add team</button></div>
 <div class="card"><h3>Teams (${S.teams.length})</h3>${S.teams.length?`<div class="grid">${S.teams.map(t=>`<div class="card tb" style="margin:0">${av(t.photo,t.name,'big')}<b>${esc(t.name)}</b><span class="mut">${inr(t.budget)} left</span><button class="danger" onclick="delTeam('${t.id}')">Remove</button></div>`).join('')}</div>`:none('No teams yet.')}</div>
 <div class="card"><h3>Add student or alumni</h3><div class="f"><input id="pn" placeholder="Name"><select id="pr"><option>Batsman</option><option>Bowler</option><option>All-rounder</option><option>Wicket-keeper</option></select><select id="py"><option value="player">Student</option><option value="alumni">Alumni</option></select><input id="pb" inputmode="numeric" placeholder="Base price in ₹ (e.g. 1,00,000)" oninput="fmt(this)"></div><input id="pa" placeholder="Achievements" style="margin-top:8px"><div class="row" style="margin:8px 0"><input type="file" accept="image/*" style="flex:1" onchange="pic(this,'p')"><img id="pvp" class="av sq" style="display:none" alt=""></div><button class="pri" onclick="addPlayer()">Add</button></div>
-<h3>Students (${S.players.filter(p=>p.type=='player').length})</h3>${S.players.filter(p=>p.type=='player').map(p=>row(p,p.status=='pending'?ctl(p)+`<button class="danger" onclick="del('${p.id}')">✕</button>`:'')).join('')||none('No students yet.')}`;
+<h3>Students (${S.players.filter(p=>p.type=='player').length})</h3>${S.players.filter(p=>p.type=='player').map(p=>row(p,p.status=='pending'?ctl(p)+`<button class="danger" onclick="del('${p.id}')">✕</button>`:'')).join('')||none('No students yet.')}
+<h3 style="margin-top:18px">Alumni (${S.players.filter(p=>p.type=='alumni').length})</h3>${S.players.filter(p=>p.type=='alumni').map(p=>row(p,p.status=='pending'?ctl(p)+`<button class="danger" onclick="del('${p.id}')">✕</button>`:'')).join('')||none('No alumni yet.')}
+<div class="card start-card"><h2>${S.finished?'Auction completed':S.auctionStarted?'Auction in progress':'Ready to begin?'}</h2><p class="mut">${S.finished?'The final leaderboard is available.':S.auctionStarted?'Return to the live auction whenever you are ready.':'When your teams and players are ready, start the live auction.'}</p>${S.finished?`<div class="row c"><button class="pri" onclick="go('results')">🏆 View leaderboard</button><button class="danger" onclick="resetAuction()">＋ Start another auction</button></div>`:`<button class="pri start-btn" onclick="${S.auctionStarted?"go('auction')":"startAuction()"}">${S.auctionStarted?'▶ RESUME AUCTION':'▶ START AUCTION'}</button>`}</div>`;
 
 V.auction=()=>{
  let h=`<div class="row" style="margin-bottom:10px">${[['player','Students'],['alumni','Alumni'],['unsold','Unsold']].map(([k,l])=>`<button class="${S.pool==k?'on':''}" onclick="setPool('${k}')">${l}</button>`).join('')}</div>`;
- if(!S.teams.length)return h+'<div class="card">Add teams on the Home page first.</div>';
- if(S.flash){const p=pl(S.flash),t=tm(p.team);return h+`<div class="card sold"><h2 style="color:var(--ac)">SOLD!</h2>${stu(p)}<div class="row c" style="margin-top:12px"><span>sold to</span>${av(t.photo,t.name,'tl')}</div><h3 style="margin-top:8px">${esc(p.name)} → ${esc(t.name)}</h3><div class="amt" style="color:var(--gold);margin:0 auto">${inr(p.price)}</div><div class="row c" style="margin-top:10px"><button class="danger" onclick="undo('${p.id}')">Undo</button><button class="pri" onclick="S.flash=null;render()">Next player</button></div></div>`}
- const q=queue();if(!q.length)return h+`<div class="card" style="text-align:center"><p class="mut">Nobody left in this pool.</p><button class="pri" onclick="go('results')">🏆 View results</button></div>`;
+ if(!S.teams.length)return h+'<div class="card">Add teams on the Home page first.</div>'+auctionFooter();
+ if(S.flash){const p=pl(S.flash),t=tm(p.team);return h+`<div class="card sold"><h2 style="color:var(--ac)">SOLD!</h2>${stu(p)}<div class="row c" style="margin-top:12px"><span>sold to</span>${av(t.photo,t.name,'tl')}</div><h3 style="margin-top:8px">${esc(p.name)} → ${esc(t.name)}</h3><div class="amt" style="color:var(--gold);margin:0 auto">${inr(p.price)}</div><div class="row c" style="margin-top:10px"><button class="danger" onclick="undo('${p.id}')">Undo</button><button class="pri" onclick="S.flash=null;render()">Next player</button></div></div>`+auctionFooter()}
+ const q=queue();if(!q.length)return h+`<div class="card" style="text-align:center"><p class="mut">Nobody left in this pool.</p><p class="mut">This pool is complete. Switch pools or end the auction when ready.</p></div>`+auctionFooter();
  const p=q[S.i%q.length];if(S.bf!=p.id){S.bf=p.id;S.amt=p.base;S.live=false}
  return h+`<div class="card" style="text-align:center">${stu(p)}<h2 style="margin:10px 0 2px;font-size:28px">${esc(p.name)}</h2><div class="mut">${esc(p.role)}${p.type=='alumni'?' · Alumni':''}${S.pool=='unsold'?' · Unsold, bidding again':''}</div><p>${esc(p.ach)}</p><div class="mut">Base ${inr(p.base)} · ${q.length} left in this pool</div>
 ${!S.live?`<div class="row c" style="margin:14px 0"><button class="pri" style="font-size:18px;padding:12px 24px" onclick="S.live=true;render()">▶ Start auction</button></div>${bal()}`:`<div class="mut" style="margin-top:8px">Currently going for</div><div class="row c" style="margin:10px 0"><button onclick="bump(-1)">−</button><div class="amt">${inr(S.amt)}</div><button onclick="bump(1)">+</button></div>
@@ -127,13 +142,13 @@ ${!S.live?`<div class="row c" style="margin:14px 0"><button class="pri" style="f
 <div class="row c" style="margin-bottom:12px"><span class="mut">Step</span>${[1e5,5e5,1e6,2.5e6,5e6,1e7].map(n=>`<button class="${S.step==n?'on':''}" onclick="S.step=${n};render()">${sh(n)}</button>`).join('')}</div>
 <div class="mut" style="margin-bottom:6px">Tap the winning team to sell</div>
 <div class="grid">${S.teams.map(t=>`<button class="tb" ${t.budget<S.amt?'disabled':''} onclick="sell('${t.id}')">${av(t.photo,t.name,'tl')}<b>${esc(t.name)}</b><span class="mut">${L(t.budget)} left</span><span style="color:var(--ac);font-size:12px">${t.budget>=S.amt?'→ '+L(t.budget-S.amt)+' after buying':'Not enough'}</span></button>`).join('')}</div>`}
-<div class="row c" style="margin-top:12px"><button onclick="S.i++;render()">Skip</button>${S.pool!='unsold'?`<button class="danger" onclick="unsold('${p.id}')">Mark unsold</button>`:''}</div></div>`};
+<div class="row c" style="margin-top:12px"><button onclick="S.i++;render()">Skip</button>${S.pool!='unsold'?`<button class="danger" onclick="unsold('${p.id}')">Mark unsold</button>`:''}</div></div>`+auctionFooter()};
 
 V.results=()=>{const s=S.players.filter(p=>p.status=='sold').sort((a,b)=>b.price-a.price),M=['🥇','🥈','🥉'],tot=s.reduce((a,p)=>a+p.price,0);
- return `<h2 style="text-align:center">🏆 Highest bids</h2><div class="row c mut" style="margin-bottom:12px">${s.length} sold · ${L(tot)} total · ${cnt('unsold')} unsold</div><div class="row c" style="margin-bottom:12px"><button class="pri" onclick="exp()">⬇ Export results to Excel</button></div>`+(s.map((p,i)=>{const t=tm(p.team)||{};return `<div class="card row rk"><div class="rank">${M[i]||i+1}</div>${av(p.photo,p.name,'sq')}<div style="flex:1;min-width:120px"><b>${esc(p.name)}</b><div class="mut">${esc(p.role)}${p.type=='alumni'?' · Alumni':''}</div></div><div class="row">${av(t.photo,t.name)}<b>${esc(t.name)}</b></div><div class="price">${L(p.price)}</div></div>`}).join('')||none('Nothing sold yet.'))};
-V.alumni=()=>{const a=S.players.filter(p=>p.type=='alumni');return `<h3>Alumni (${a.length})</h3>`+(a.map(p=>row(p,p.status=='pending'?ctl(p)+`<button onclick="reauc('alumni','${p.id}')">Auction</button><button class="danger" onclick="del('${p.id}')">✕</button>`:'')).join('')||none('Add alumni from the Home page.'))};
+ return `<h2 style="text-align:center">🏆 Auction completed · Leaderboard</h2><div class="row c mut" style="margin-bottom:12px">${s.length} sold · ${L(tot)} total · ${cnt('unsold')} unsold</div><div class="row c" style="margin-bottom:12px"><button onclick="go('home')">⌂ Home</button><button class="pri" onclick="exp()">⬇ Export results to Excel (.xlsx)</button><button class="danger" onclick="resetAuction()">＋ Start another auction</button></div>`+(s.map((p,i)=>{const t=tm(p.team)||{};return `<div class="card row rk"><div class="rank">${M[i]||i+1}</div>${av(p.photo,p.name,'sq')}<div style="flex:1;min-width:120px"><b>${esc(p.name)}</b><div class="mut">${esc(p.role)}${p.type=='alumni'?' · Alumni':''}</div></div><div class="row">${av(t.photo,t.name)}<b>${esc(t.name)}</b></div><div class="price">${L(p.price)}</div></div>`}).join('')||none('Nothing sold yet.'))};
+V.alumni=()=>{const a=S.players.filter(p=>p.type=='alumni');return `<h3>Alumni (${a.length})</h3>`+(a.map(p=>row(p,p.status=='pending'?ctl(p)+`<button onclick="reauc('alumni','${p.id}')">Auction</button><button class="danger" onclick="del('${p.id}')">✕</button>`:'')).join('')||none('Add alumni from the Home page.'))+auctionFooter()};
 
-V.unsold=()=>{const a=S.players.filter(p=>p.status=='unsold');return `<h3>Unsold (${a.length})</h3>`+(a.map(p=>row(p,`<button class="pri" onclick="reauc('unsold','${p.id}')">Bid again</button>`)).join('')||none('No unsold students.'))};
+V.unsold=()=>{const a=S.players.filter(p=>p.status=='unsold');return `<h3>Unsold (${a.length})</h3>`+(a.map(p=>row(p,`<button class="pri" onclick="reauc('unsold','${p.id}')">Bid again</button>`)).join('')||none('No unsold students.'))+auctionFooter()};
 
 V.teams=()=>S.teams.map(t=>{const ps=S.players.filter(p=>p.team==t.id);return `<div class="card"><div class="row">${av(t.photo,t.name)}<b style="flex:1;font-size:17px">${esc(t.name)}</b><label class="mut">Balance (₹)<input inputmode="numeric" style="width:150px" value="${ind(t.budget)}" oninput="fmt(this)" onchange="setBal('${t.id}',this.value)"></label></div><div class="mut" style="margin:6px 0 8px">Spent ${inr(ps.reduce((a,p)=>a+p.price,0))} · ${ps.length} students</div>${ps.map(p=>row(p,`<button class="danger" onclick="undo('${p.id}')">Release</button>`)).join('')}</div>`}).join('')||none('No teams yet.');
 
@@ -149,7 +164,7 @@ function setHaloColor(v){S.haloColor=v;applyTheme();save()}
 function setHaloStrength(v){S.haloStrength=Number(v);applyTheme();save();const out=$('haloStrengthValue');if(out)out.textContent=v}
 function head(){$('ttl').textContent=S.title||'League Auction'}
 function setC(k,v){S.th=S.th||{};S.th[k]=v;applyTheme();save()}
-function openSet(){const D=DEF[matchMedia('(prefers-color-scheme:dark)').matches?'d':'l'];$('drawer').innerHTML=`<h3>⚙ Settings</h3><label class="mut">Heading</label><input value="${esc(S.title||'League Auction')}" oninput="S.title=this.value;head();save()" style="margin:4px 0 16px"><h3>Colours</h3>${TH.map(([k,n])=>`<div class="cr"><span>${n}</span><input type="color" value="${(S.th&&S.th[k])||D[k]}" oninput="setC('${k}',this.value)"></div>`).join('')}<h3 style="margin-top:18px">Logo halo</h3><div class="cr"><span>Halo colour</span><input type="color" value="${S.haloColor||'#70e6a0'}" oninput="setHaloColor(this.value)"></div><label class="mut">Halo strength: <b id="haloStrengthValue">${S.haloStrength??18}</b></label><input type="range" min="0" max="40" value="${S.haloStrength??18}" oninput="setHaloStrength(this.value)" style="width:100%;margin:6px 0 14px"><div class="mut">Upload or change the league logo by clicking the logo area above the title.</div><div class="row" style="margin-top:14px"><button onclick="S.th={};S.haloColor='#70e6a0';S.haloStrength=18;applyTheme();save();openSet()">Reset colours</button><button class="pri" onclick="$('drawer').classList.remove('open')">Done</button></div><div class="credit"><div style="font-size:24px;color:var(--ac)">✳</div><b>Cricket League Auction</b><br>Created by Aditya Kamath · V1.2.1<br>AI-assisted development: Claude (Anthropic)<br><a href="mailto:akamath04@proton.me">akamath04@proton.me</a></div>`;$('drawer').classList.add('open')}
+function openSet(){const D=DEF[matchMedia('(prefers-color-scheme:dark)').matches?'d':'l'];$('drawer').innerHTML=`<h3>⚙ Settings</h3><label class="mut">Heading</label><input value="${esc(S.title||'League Auction')}" oninput="S.title=this.value;head();save()" style="margin:4px 0 16px"><h3>Colours</h3>${TH.map(([k,n])=>`<div class="cr"><span>${n}</span><input type="color" value="${(S.th&&S.th[k])||D[k]}" oninput="setC('${k}',this.value)"></div>`).join('')}<h3 style="margin-top:18px">League logo</h3><div class="row"><label class="btn" style="flex:1;text-align:center">Upload / change logo<input type="file" accept="image/*" hidden onchange="pic(this,'l')"></label><button class="danger" onclick="removeLogo()" ${S.logo?'':'disabled'}>Remove logo</button></div><h3 style="margin-top:18px">Logo halo</h3><div class="cr"><span>Halo colour</span><input type="color" value="${S.haloColor||'#70e6a0'}" oninput="setHaloColor(this.value)"></div><label class="mut">Halo strength: <b id="haloStrengthValue">${S.haloStrength??18}</b></label><input type="range" min="0" max="40" value="${S.haloStrength??18}" oninput="setHaloStrength(this.value)" style="width:100%;margin:6px 0 14px"><div class="row" style="margin-top:14px"><button onclick="S.th={};S.haloColor='#70e6a0';S.haloStrength=18;applyTheme();save();openSet()">Reset colours</button></div><div class="credit"><div style="font-size:24px;color:var(--ac)">✳</div><b>Cricket League Auction</b><br>Created by Aditya Kamath · V1.3.3<br>AI-assisted development: Claude (Anthropic)<br><a href="mailto:akamath04@proton.me">akamath04@proton.me</a></div>`;$('drawer').classList.add('open');$('drawerBackdrop').classList.add('open')}
 function confetti(){const E=['🎉','🏏','✨','🎊','⭐'];for(let i=0;i<28;i++){const s=document.createElement('span');s.className='cf';s.textContent=E[i%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';s.style.fontSize=16+Math.random()*18+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
 function migrate(o){if(o.u)return;o.u=1;const k=1e5;(o.teams||[]).forEach(t=>{t.budget*=k;t.start*=k});(o.players||[]).forEach(p=>{p.base=(p.base||0)*k;if(p.price!=null)p.price*=k});o.step=(o.step||5)*k;o.amt=0;o.bf=null}
 const ctl=p=>{const g=S.players.filter(x=>x.type==p.type);return `<button onclick="mv('${p.id}',-1)">▲</button><button onclick="mv('${p.id}',1)">▼</button><input class="pos" inputmode="numeric" value="${g.indexOf(p)+1}" onchange="place('${p.id}',this.value)" title="Auction order">`};
@@ -170,10 +185,14 @@ async function exp(){
 }
 
 function render(){
- const N={home:'Home',auction:'Auction',alumni:'Alumni',teams:'Teams',unsold:'Unsold ('+cnt('unsold')+')',results:'🏆 Results'};
+ let N={};
+ if(S.finished)N={home:'Home',results:'🏆 Results'};
+ else if(S.auctionStarted&&S.tab!=='home')N={home:'Home',auction:'Students',alumni:'Alumni',unsold:'Unsold ('+cnt('unsold')+')'};
+ else N={home:'Home'};
  $('nav').innerHTML=Object.keys(N).map(k=>`<button class="${S.tab==k?'on':''}" onclick="go('${k}')">${N[k]}</button>`).join('');
- applyTheme();head();$('logo').innerHTML=S.logo?`<img class="logo" src="${esc(S.logo)}" alt="Logo">`:'<span class="logoph">+ Logo</span>';$('main').innerHTML=V[S.tab]();save();
+ if(S.tab==='results'&&!S.finished)S.tab='home';if(!S.auctionStarted&&!S.finished&&S.tab!=='home')S.tab='home';applyTheme();head();$('logo').innerHTML=S.logo?`<img class="logo" src="${esc(S.logo)}" alt="Logo">`:'<span class="logoph">+ Logo</span>';$('main').innerHTML=V[S.tab]();$('liveLeaderboard').innerHTML='';document.querySelectorAll('.live-leaderboard-btn').forEach(e=>e.remove());if(S.auctionStarted&&!S.finished&&S.tab!=='home'){const b=document.createElement('button');b.className='pri live-leaderboard-btn';b.textContent='🏆 Live leaderboard';b.onclick=showLiveLeaderboard;document.body.appendChild(b)}save();
 }
 render();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSet();closeLiveLeaderboard()}});
 </script>
 </body></html>
