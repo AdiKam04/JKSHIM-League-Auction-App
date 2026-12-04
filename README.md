@@ -1,52 +1,33 @@
 # Cricket League Auction
 
-A desktop-ready cricket league auction manager for organising student and alumni player auctions. Use it directly in a browser, launch it on Linux with the included shell script, or build a Windows `.exe` installer.
+An offline desktop app for running a local league cricket auction (students and alumni).
 
 ## Features
+- Teams with logos and budgets, students/alumni with photos, speciality and achievements
+- Live auction: Start auction, bid up or down in steps (1 L to 1 Cr), tap the winning team to sell
+- Budgets deducted automatically, balances editable, unsold pool for bidding again
+- Adjustable auction order, results of highest bids, custom colours, heading and logo
+- Excel export (one sheet per team plus Unsold) and full Backup / Restore (includes photos)
+- **Projector mode (v1.4.0):** a separate display window for a second monitor or projector with big photos, live bid, bidding team, SOLD / UNSOLD animations and a live leaderboard, with no controls
+- **Undo history (v1.4.0):** undo a sale, an unsold mark or a skip; budgets and status are restored; recent actions are listed
 
-- Create teams and set their budgets.
-- Register students and alumni with roles, base prices, achievements and photos.
-- Arrange auction order and run live bidding with configurable increments.
-- Sell players, mark players unsold, and auction unsold players again.
-- Track team balances, spending and purchased players.
-- View highest bids and auction results.
-- Customise the heading, application colours, and logo.
-- Add a configurable coloured halo around the uploaded league logo (colour picker and strength slider in Settings).
-- Back up and restore auction data using JSON.
-- Export auction summaries and results to Excel.
-- Responsive layout with light/dark colour support.
+## Run it
+Needs [Node.js](https://nodejs.org).
 
-## Run in a browser
+- Windows: double-click `run.bat`
+- Linux / Mac: `bash run.sh`
 
-Run `npm install` once in the project folder, then open `index.html` in a modern browser. Data is stored locally in that browser profile. Keep JSON backups before clearing browser data or moving to another computer.
+## Build an app
+- Windows: double-click `build.bat` and take `dist/CricketAuction.exe`
+- Linux / Mac: `bash build.sh` and take the file from `dist/`
 
-Excel export uses a locally installed copy of SheetJS (bundled as an application dependency). The packaged desktop application does not need an internet connection for Excel export. For direct browser use from this source folder, run `npm install` once so the local SheetJS file is present; after that, the app can be used offline.
+## Build on GitHub (no local setup)
+1. Open the **Actions** tab, choose **Build desktop apps**, click **Run workflow**.
+2. When it finishes, download the Windows, Linux or Mac file from the run's **Artifacts**.
 
-## Linux (Fedora and other distributions)
+## Notes
+- Data is stored inside the app on that computer. Use **Backup** before moving to another computer and **Restore** there.
+- Build the Windows exe on Windows, the Mac app on a Mac and the Linux app on Linux (the GitHub workflow does all three).
 
-Install Node.js LTS and npm, extract this repository, then run:
-
-```bash
-chmod +x run.sh
-./run.sh
-```
-
-The script installs project dependencies on first launch and starts the desktop application. This is the Linux `.sh` launcher requested for this project.
-
-
-## Data and privacy
-
-Auction data is stored locally in the browser's local storage on the device/profile where the app is used. Team and player photos and the league logo are stored as image data in that local data. Use **Backup** to download a JSON backup and **Restore** to load it later. The project does not include a server or cloud sync.
-
-
-## Credits and acknowledgements
-
-- **Project creator and maintainer:** Aditya Kamath.
-- **AI development assistance:** Claude by Anthropic was used as an AI assistant during development and documentation. Product direction, requirements, review, and release decisions remain with the project creator.
-- **Excel support:** SheetJS Community Edition (`xlsx`), installed locally as a project dependency.
-
-The Claude acknowledgement is a contribution note, not a claim that Anthropic or Claude owns, sponsors, or officially endorses this project.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+## Projector
+Click **📽 Projector** at the top of the app. In the desktop app it opens full screen on the second monitor automatically. In a browser, drag the window to the projector and press **F** (or double-click) for full screen. Click the button again to close it. It works fully offline and needs `projector.html` next to `index.html`.

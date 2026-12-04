@@ -1,50 +1,31 @@
 {
-  "name": "cricket-league-auction",
-  "version": "1.2.1",
-  "description": "A desktop-ready cricket league auction manager for student and alumni teams.",
+  "name": "cricket-auction",
+  "version": "1.4.0",
+  "description": "League cricket auction",
   "main": "main.js",
-  "author": "Aditya Kamath",
-  "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dev": "electron .",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win nsis --publish never",
-    "launch:linux": "electron ."
-  },
-  "devDependencies": {
-    "electron": "^39.2.0",
-    "electron-builder": "^26.0.12"
-  },
-  "build": {
-    "appId": "in.adityakamath.cricketleagueauction",
-    "productName": "Cricket League Auction",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "index.html",
-      "main.js",
-      "package.json",
-      "node_modules/xlsx/**/*"
-    ],
-    "asar": true,
-    "win": {
-      "target": [
-        "nsis"
-      ]
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
-    },
-    "linux": {
-      "category": "Office"
-    }
+    "dist": "electron-builder"
   },
   "dependencies": {
     "xlsx": "0.18.5"
-  }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.league.cricketauction",
+    "productName": "Cricket Auction",
+    "artifactName": "CricketAuction.${ext}",
+    "files": [
+      "main.js",
+      "index.html",
+      "projector.html",
+      "package.json"
+    ]
+  },
+  "author": "League Auction",
+  "license": "UNLICENSED",
+  "private": true
 }
