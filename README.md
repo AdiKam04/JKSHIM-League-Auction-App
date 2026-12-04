@@ -11,19 +11,6 @@ An offline desktop app for running a local league cricket auction (students and 
 - **Projector mode (v1.4.0):** a separate display window for a second monitor or projector with big photos, live bid, bidding team, SOLD / UNSOLD animations and a live leaderboard, with no controls
 - **Undo history (v1.4.0):** undo a sale, an unsold mark or a skip; budgets and status are restored; recent actions are listed
 
-## Run it
-Needs [Node.js](https://nodejs.org).
-
-- Windows: double-click `run.bat`
-- Linux / Mac: `bash run.sh`
-
-## Build an app
-- Windows: double-click `build.bat` and take `dist/CricketAuction.exe`
-- Linux / Mac: `bash build.sh` and take the file from `dist/`
-
-## Build on GitHub (no local setup)
-1. Open the **Actions** tab, choose **Build desktop apps**, click **Run workflow**.
-2. When it finishes, download the Windows, Linux or Mac file from the run's **Artifacts**.
 
 ## Notes
 - Data is stored inside the app on that computer. Use **Backup** before moving to another computer and **Restore** there.
