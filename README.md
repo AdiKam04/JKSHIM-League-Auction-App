@@ -38,20 +38,6 @@ The script installs project dependencies on first launch and starts the desktop 
 
 Auction data is stored locally in the browser's local storage on the device/profile where the app is used. Team and player photos and the league logo are stored as image data in that local data. Use **Backup** to download a JSON backup and **Restore** to load it later. The project does not include a server or cloud sync.
 
-## Project structure
-
-```text
-cricket-league-auction/
-├── .github/workflows/build.yml
-├── .gitignore
-├── LICENSE
-├── README.md
-├── index.html
-├── main.js
-├── package.json
-├── run.sh
-└── build-windows.bat
-```
 
 ## Credits and acknowledgements
 
