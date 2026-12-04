@@ -4,9 +4,12 @@
   "description": "League cricket auction",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder"
-  },
+  "start": "electron .",
+  "dist": "electron-builder",
+  "dist:win": "electron-builder --win",
+  "dist:linux": "electron-builder --linux",
+  "dist:mac": "electron-builder --mac"
+},
   "dependencies": {
     "xlsx": "0.18.5"
   },
