@@ -3,14 +3,24 @@
 An offline desktop app for running a local league cricket auction (students and alumni).
 
 ## Features
-- Teams with logos and budgets, students/alumni with photos, speciality and achievements
-- Live auction: Start auction, bid up or down in steps (1 L to 1 Cr), tap the winning team to sell
-- Budgets deducted automatically, balances editable, unsold pool for bidding again
-- Adjustable auction order, results of highest bids, custom colours, heading and logo
-- Excel export (one sheet per team plus Unsold) and full Backup / Restore (includes photos)
-- **Projector mode (v1.4.0):** a separate display window for a second monitor or projector with big photos, live bid, bidding team, SOLD / UNSOLD animations and a live leaderboard, with no controls
-- **Undo history (v1.4.0):** undo a sale, an unsold mark or a skip; budgets and status are restored; recent actions are listed
+- Team Management: Teams can be added with logos and budgets
+- Player Management: Students and Alumni with photos, specialty and Achievements
+- Live Auction: Start Auction, increase or decrease bids (₹1 Lakh to ₹10 Crore), and tap winning team to sell
+- Automatic Budget Management: Budgets deducted automatically and balances can be edited
+- Unsold Player Pool: Players marked unsold can be bid on again
+- Auction Order Management: Adjustable auction order
+- Highest Bid Results: View leaderboard of the highest bids
+- Customisation: Custom colours, heading and logo
+- Excel Export: One sheet per team, plus an unsold sheet
+- Offline Support: Works without internet connection locally
+- Local Data Storage: Auction data is stored locally on the pc
+- Projector Mode (v1.4.0): Separate second screen display with large photos, live bids, bidding team, SOLD/UNSOLD animations and leaderboard without auction controls
+- Undo History (v1.4.0): Undo sales, unsold marks and skips, restore budgets and player status, view recent actions
 
+## Platform Support
+- Windows 10/11
+- Linux
+- Mac
 
 ## Notes
 - Data is stored inside the app on that computer. Use **Backup** before moving to another computer and **Restore** there.
