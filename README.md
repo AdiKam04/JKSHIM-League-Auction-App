@@ -5,7 +5,7 @@ An offline desktop app for running a local league cricket auction (students and 
 ## Features
 - Team Management: Teams can be added with logos and budgets
 - Player Management: Students and Alumni with photos, specialty and Achievements
-- Live Auction: Start Auction, increase or decrease bids (₹1 Lakh to ₹10 Crore), and tap winning team to sell
+- Live Auction: Start Auction, increase or decrease bids (₹1 Lakh to ₹1 Crore), and tap winning team to sell
 - Automatic Budget Management: Budgets deducted automatically and balances can be edited
 - Unsold Player Pool: Players marked unsold can be bid on again
 - Auction Order Management: Adjustable auction order
