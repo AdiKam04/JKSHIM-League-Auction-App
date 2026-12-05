@@ -1,15 +1,17 @@
+
 {
   "name": "cricket-auction",
   "version": "1.4.0",
   "description": "League cricket auction",
   "main": "main.js",
   "scripts": {
-  "start": "electron .",
-  "dist": "electron-builder",
-  "dist:win": "electron-builder --win --publish never",
-  "dist:linux": "electron-builder --linux --publish never",
-  "dist:mac": "electron-builder --mac --publish never"
-},
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win:store": "electron-builder --win msix --x64 --publish never"
+  },
   "dependencies": {
     "xlsx": "0.18.5"
   },
@@ -26,7 +28,15 @@
       "index.html",
       "projector.html",
       "package.json"
-    ]
+    ],
+    "msix": {
+      "identityName": "Adik04.CricketPlayerAuctionJKSHIM",
+      "publisher": "CN=C550AA55-FC46-44D2-8935-79F24DE1FC34",
+      "publisherDisplayName": "Adik04",
+      "displayName": "Cricket Player Auction (JKSHIM)",
+      "applicationId": "CricketPlayerAuctionJKSHIM",
+      "createMsixupload": true
+    }
   },
   "author": "Aditya Kamath",
   "license": "MIT",
