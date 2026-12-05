@@ -27,6 +27,25 @@ jobs:
           name: cricket-league-auction-windows
           path: dist/*.exe
 
+  windows-store:
+    name: Build Microsoft Store package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run dist:win:store
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cricket-league-auction-msix
+          path: dist/*.msixupload
+
   linux:
     name: Build Linux installer
     runs-on: ubuntu-latest
