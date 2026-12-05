@@ -5,54 +5,70 @@
 **Maintainer:** Aditya Kamath  
 **Licence:** MIT
 
-## 1. Project Ownership
+## Code signing provider
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+Application and approval status: Pending SignPath Foundation approval.
+
+## 1. Project ownership
 
 Cricket League Auction is an open-source desktop application maintained by Aditya Kamath.
 
-The maintainer is responsible for source-code changes, release preparation, dependency management and distribution.
+The maintainer is responsible for source code, dependencies, build scripts, releases and distribution.
 
-## 2. Release Approval
+## 2. Team roles
 
-Aditya Kamath is the sole project maintainer and the only person authorised to approve official application releases and code-signing requests.
+This is a single-maintainer project.
 
-Signing is restricted to approved release builds produced through the project's GitHub Actions workflow.
+- Authors and committers: Aditya Kamath.
+- Reviewers: Aditya Kamath. External contributions and pull requests are reviewed by the maintainer before merging.
+- Approvers: Aditya Kamath. Every signing request requires explicit approval by the maintainer.
 
-## 3. Build Environment
+## 3. Build environment
 
 Official releases are built using GitHub-hosted GitHub Actions runners.
 
-The source code is checked out from the official public repository. Dependencies are installed using npm and the application is packaged using Electron Builder.
+Source code is checked out from the official public repository. Dependencies are installed using npm and the application is packaged using Electron Builder.
 
-## 4. Files Approved for Signing
+Only builds originating from the official repository and approved build workflow may be submitted for signing.
 
-The following Windows application binaries may be submitted for code signing:
+## 4. Files approved for signing
+
+The following project-generated Windows artifacts may be submitted:
 
 - CricketAuction.exe
 - Official Windows installer executables produced by the release workflow.
 
-Only binaries generated from the official project source code and approved release workflow may be signed.
+Third-party upstream binaries will not be independently signed using this project's signing permission.
 
-## 5. Signing Security
+## 5. Signing security
 
 Signing credentials and API tokens must be stored securely and must never be committed to the public repository.
 
-Signing requests must follow the approved SignPath project configuration and release approval process.
+Every release signing request requires manual approval from the project maintainer.
 
-## 6. Release Distribution
+## 6. Privacy policy
 
-Official releases are distributed through the project's GitHub Releases page:
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+Third-party services and components may have their own privacy policies.
+
+## 7. Release distribution
+
+Official releases are distributed free of charge through:
 
 https://github.com/AdiKam04/JKSHIM-League-Auction-App/releases
 
-The application is provided free of charge under the MIT License.
+The application is licensed under the MIT License.
 
-## 7. Incident Handling
+## 8. Incident handling
 
-If signing credentials are suspected to be compromised, the maintainer will suspend signing, notify the relevant signing provider and follow its credential-revocation and recovery procedures.
+If signing credentials are suspected to be compromised, the maintainer will suspend signing and follow the signing provider's credential-revocation and recovery procedures.
 
-## 8. Policy Maintenance
+## 9. Policy maintenance
 
-This policy will be reviewed whenever the project's release process, maintainership or signing configuration changes.
+This policy will be reviewed whenever project ownership, maintainership or signing procedures change.
 
 **Policy owner:** Aditya Kamath  
 **Last updated:** December 2026
