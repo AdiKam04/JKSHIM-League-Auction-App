@@ -29,6 +29,12 @@ An offline desktop app for running a local league cricket auction (students and 
 ## Projector
 Click **📽 Projector** at the top of the app. In the desktop app it opens full screen on the second monitor automatically. In a browser, drag the window to the projector and press **F** (or double-click) for full screen. Click the button again to close it. It works fully offline and needs `projector.html` next to `index.html`.
 
+## Code Signing Policy
+
+This project is applying for free code signing provided by SignPath.io, certificate by SignPath Foundation. Signing is subject to approval by SignPath Foundation.
+
+See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) for the project's signing responsibilities, approval process and privacy statement.
+
 ## License
 
 Cricket League Auction is open-source software licensed under the MIT License.
