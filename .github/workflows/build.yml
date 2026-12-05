@@ -44,7 +44,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: cricket-league-auction-msix
-          path: dist/*.msixupload
+          path: dist/*.appx
 
   linux:
     name: Build Linux installer
