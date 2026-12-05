@@ -43,7 +43,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: cricket-league-auction-msix
+          name: cricket-league-auction-appx
           path: dist/*.appx
 
   linux:
