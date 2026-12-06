@@ -1,0 +1,8 @@
+{
+  "appId": "com.jkshim.cricketauction",
+  "appName": "Cricket Player Auction",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
