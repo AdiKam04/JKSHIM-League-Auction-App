@@ -1,74 +1,128 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cricket League Auction</title>
+<title>League Auction</title>
 <script src="./vendor/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#f4f6f2;--card:#fff;--tx:#18261c;--mut:#667268;--ac:#1c7a4a;--bd:#dde3da;--red:#c0392b;--gold:#b7791f;--hd1:#1c7a4a;--hd2:#0e4d30;--ht:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--card:#1a241e;--tx:#e8efe9;--mut:#9aa89d;--ac:#2f9f69;--bd:#2c3a31;--red:#e5675a;--gold:#e0a944;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111815;--card:#1a241e;--tx:#e8efe9;--mut:#9aa89d;--ac:#2f9f69;--bd:#2c3a31;--red:#e5675a;--gold:#e0a944;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#0a0f1e;--card:#121a33;--card2:#19244a;--tx:#eef2ff;--mut:#9aa6c7;--bd:#26335f;--ac:#2f7bff;--gold:#f5c542;--red:#ff5c6c;--hd1:#17368f;--hd2:#0a1740;--ht:#ffffff;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:var(--ht);padding:12px 16px 24px;border-radius:0 0 28px 28px;box-shadow:0 6px 20px rgba(0,0,0,.18);margin-bottom:12px}
-h1{font-size:clamp(30px,5vw,42px);margin:8px 0 0;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.25)}h2,h3{margin:0 0 8px}
-nav{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto}
-nav button{white-space:nowrap}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.amt,.stat b,.stamp,.lot,.nm,.pill,.rank{font-family:Bahnschrift,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{margin:0}h2{font-size:22px}
 button,input,select{font:inherit;color:inherit}
-button{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer}
-button.on,button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:8px 14px;cursor:pointer;transition:transform .12s,border-color .15s,filter .15s}
+button:hover:not(:disabled),.btn:hover{border-color:var(--ac);filter:brightness(1.15)}
+button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.4;cursor:not-allowed}
+button.pri{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.1)),var(--ac);border-color:transparent;color:#fff;font-weight:700}
+button.gold{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.08)),var(--gold);border-color:transparent;color:#1a1300;font-weight:800;letter-spacing:.02em}
+button.big{font-size:18px;padding:14px 30px;border-radius:14px}
 button.danger{color:var(--red)}
-input,select{border:1px solid var(--bd);background:var(--bg);border-radius:10px;padding:9px 10px;width:100%}
-main{padding:12px;max-width:900px;margin:auto}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.f{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--bd)}
-.av.big{width:110px;height:110px}
-.ph{display:grid;place-items:center;font-weight:700;color:var(--mut)}
-.mut{color:var(--mut);font-size:13px}
-.amt{font-size:34px;font-weight:800;min-width:150px;text-align:center}
-.tb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;text-align:center}
-.chip{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd)}
-.sold{text-align:center;border-color:var(--ac)}
-.c{justify-content:center}
-.btn{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;display:inline-block}
-.logo{height:clamp(190px,32vw,260px);max-width:min(82vw,520px);object-fit:contain;border-radius:12px;display:block;margin:0 auto;filter:drop-shadow(0 0 calc(var(--logo-halo-strength,0) * 1px) var(--logo-halo-color,#70e6a0));transition:filter .2s ease}
-#logo{display:inline-block;padding:6px 12px;border-radius:22px}
-#logo .logoph{border-color:var(--ac);box-shadow:0 0 calc(var(--logo-halo-strength,0) * 1px) var(--logo-halo-color,#70e6a0)}
-.logoph{display:inline-block;border:2px dashed currentColor;opacity:.7;border-radius:20px;padding:48px 64px;font-size:18px;min-width:min(300px,78vw);min-height:170px}
-header button,header .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:var(--ht)}
-header button.pri{background:var(--ht);color:var(--hd1);border-color:var(--ht);font-weight:700}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.hero{text-align:center;margin-top:10px}.hero label{display:inline-block}
-nav button:first-child{margin-left:auto}nav button:last-child{margin-right:auto}
-nav button{border-radius:99px;padding:8px 16px}
-.card{box-shadow:0 4px 16px rgba(0,0,0,.07)}
-button{transition:transform .12s,box-shadow .12s}button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.15)}button:active:not(:disabled){transform:scale(.97)}
-.av.big{border:3px solid var(--ac);box-shadow:0 4px 14px rgba(0,0,0,.2)}
-.amt{color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.15);animation:pop .25s;font-size:clamp(26px,8vw,40px);min-width:0}
-.sold{animation:pop .4s}.sold h2{font-size:44px;letter-spacing:8px}
-.rk{animation:pop .3s}.rank{font-size:26px;width:40px;text-align:center;font-weight:800;color:var(--mut)}.price{font-size:22px;font-weight:800;color:var(--gold)}
-.cf{position:fixed;top:-30px;z-index:30;pointer-events:none;animation:fall 2.4s ease-in forwards}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(340px,88vw);background:var(--card);border-right:1px solid var(--bd);box-shadow:6px 0 30px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;z-index:20;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}.drawer.open{transform:none}
-.cr{display:flex;justify-content:space-between;align-items:center;padding:6px 0}.cr input[type=color]{width:56px;height:34px;padding:2px;border-radius:8px;cursor:pointer}
-@keyframes pop{0%{transform:scale(.88);opacity:.2}100%{transform:none;opacity:1}}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+kbd{font:600 11px/1 Consolas,"Cascadia Mono",monospace;padding:3px 6px;border-radius:5px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);color:inherit;margin-left:4px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;outline:0}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}
+input[type=color]{padding:2px;height:36px;width:56px;cursor:pointer}input[type=file]{padding:7px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.c{justify-content:center}.mut{color:var(--mut);font-size:13px}
+/* header */
+.hdr{display:grid;gap:10px;justify-items:center;grid-template-areas:"act" "brand" "nav";padding:12px 24px 16px;background:linear-gradient(135deg,var(--hd1),var(--hd2));color:var(--ht);border-bottom:3px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.hdr::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.09) 50%,transparent 62%);transform:translateX(-100%);animation:shine 8s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.act{grid-area:act;display:flex;justify-content:space-between;gap:8px;width:100%;flex-wrap:wrap;z-index:1}
+.brand{grid-area:brand;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;z-index:1}
+.nav{grid-area:nav;display:flex;gap:4px;padding:4px;background:rgba(0,0,0,.3);border-radius:99px;z-index:1;max-width:100%;overflow-x:auto}
+.hdr button,.hdr .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:var(--ht)}
+.nav button{border:0;background:transparent;opacity:.8;padding:8px 18px;border-radius:99px;font-weight:700;white-space:nowrap}
+.nav button.on{background:var(--gold);color:#1a1300;opacity:1}
+h1{font-size:clamp(26px,3.4vw,40px);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.logo{height:clamp(96px,16vh,150px);max-width:min(80vw,420px);object-fit:contain;display:block;filter:drop-shadow(0 0 calc(var(--logo-halo-strength,0)*1px) var(--logo-halo-color,#70e6a0))}
+.logoph{display:inline-block;border:2px dashed rgba(255,255,255,.5);border-radius:16px;padding:22px 40px;font-size:15px;opacity:.8}
+#logo{cursor:pointer}.brand label{display:inline-block}
+body.cmp .hdr{grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav act";align-items:center;padding:8px 22px;gap:18px;justify-items:stretch}
+body.cmp .brand{flex-direction:row;gap:14px}body.cmp .logo{height:54px}body.cmp h1{font-size:21px}body.cmp .logoph{padding:8px 16px;font-size:12px}
+body.cmp .nav{justify-self:center}body.cmp .act{width:auto;justify-self:end;flex-wrap:nowrap}
+@media(max-width:1100px){body.cmp .hdr{grid-template-columns:1fr;grid-template-areas:"act" "brand" "nav";justify-items:center}body.cmp .act{width:100%;justify-self:stretch}}
+main{max-width:1400px;margin:0 auto;padding:20px 24px 40px}
+/* cards & layout */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.sh{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:700 13px/1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sh::before{content:"";width:4px;height:14px;background:var(--gold);border-radius:2px}
+.stack{display:grid;gap:16px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font-size:30px;color:var(--gold);line-height:1.1}.stat span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;border-radius:14px;background:linear-gradient(120deg,var(--hd1),var(--hd2));border:1px solid var(--bd);border-left:5px solid var(--gold)}
+.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.lbl{font-size:12px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;font-weight:700}
+.av{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:var(--card2);border:2px solid var(--bd)}
+.av.big{width:96px;height:96px}.av.sq{border-radius:10px;width:48px;height:60px}.av.tl{width:72px;height:72px;border:3px solid var(--tc,var(--gold));box-shadow:0 0 0 3px var(--card),0 6px 16px rgba(0,0,0,.4)}
+.ph{display:grid;place-items:center;font-weight:800;color:var(--mut)}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--card2);white-space:nowrap}
+.chip.ok{color:#5be39a;border-color:#2a6b4b}.chip.warn{color:var(--red);border-color:#7a2f3a}
+.category-tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#071b1b;background:#2fd1c5;border:1px solid #2fd1c5;white-space:nowrap}.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 16%,transparent);border:1px solid color-mix(in srgb,var(--tc) 50%,transparent)}
+button.tag{cursor:pointer;display:inline-flex}button.tag.sel{background:var(--tc);color:#0a0f1e;border-color:var(--tc)}.tags{display:flex;gap:6px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px}
+.pill{border-radius:99px;padding:7px 16px;font-weight:700;letter-spacing:.04em;white-space:nowrap;--tc:var(--ac)}.pill i{font-style:normal;opacity:.7;font-size:12px}
+.pill.on{background:var(--tc);color:#0a0f1e;border-color:var(--tc)}.pill:not(.on){border-color:color-mix(in srgb,var(--tc) 55%,var(--bd))}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tcard{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--bd);border-left:4px solid var(--tc)}
+.tcard .av{grid-row:span 3}.tcard b{font-size:16px}
+.pbar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;width:100%}.pbar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--tc,var(--ac)),var(--gold));transition:width .3s}
+/* player list */
+.srow{display:grid;grid-template-columns:30px 48px minmax(160px,1fr) 110px minmax(120px,auto) auto;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--bd);content-visibility:auto;contain-intrinsic-size:auto 76px}
+.srow:hover{background:rgba(255,255,255,.03)}.srow .no{color:var(--mut);font-weight:700;text-align:center}.srow .sa{display:flex;gap:6px;align-items:center}
+.pos{width:54px;text-align:center;padding:7px 4px}.tagin{padding:6px 10px;min-width:0}
+.trow{display:grid;grid-template-columns:48px minmax(120px,1fr) auto auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
+/* auction */
+.stage{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.pcard{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--gold);background:var(--card);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.phot{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--card2)}.ph0{display:grid;place-items:center;font-size:120px;font-weight:800;color:var(--mut)}
+.lot,.basep{position:absolute;top:12px;font-weight:800;letter-spacing:.08em;font-size:13px;padding:4px 12px;border-radius:99px}
+.lot{left:12px;background:var(--gold);color:#1a1300}.basep{right:12px;background:rgba(5,8,20,.75);border:1px solid var(--gold);color:var(--gold)}
+.ovl{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 16px;background:linear-gradient(transparent,rgba(5,8,20,.94) 62%)}
+.ovl{color:#fff}.nm{font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;margin:8px 0 2px;overflow-wrap:anywhere}.ach{color:#cfd8f5;font-size:14px}
+.bidp{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+.livetag{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.16em;font-size:13px;color:var(--red);margin-bottom:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.25}}
+.bidrow{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,26px);margin:6px 0}
+.rb{width:64px;height:64px;border-radius:50%;font-size:34px;padding:0;line-height:1;flex:none}
+.amt{font-size:clamp(38px,5.4vw,84px);font-weight:800;color:var(--gold);line-height:1.05;text-shadow:0 0 30px color-mix(in srgb,var(--gold) 40%,transparent);animation:pop .25s;min-width:0}
+.short{color:var(--mut);margin-bottom:10px}.steps{margin-bottom:6px}
+.chip.lead{cursor:pointer;font-size:13px;padding:6px 14px;--tc:var(--ac)}.chip.lead.on{background:var(--tc);color:#0a0f1e;border-color:var(--tc);font-weight:700}
+.tgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.tb{flex-direction:column;gap:6px;padding:12px 10px;text-align:center;border-top:3px solid var(--tc)}.tb b{font-size:14px}.tb .after{color:var(--gold);font-size:12px;min-height:16px}
+.act2{margin-top:16px}.srow-note{margin-top:10px}
+.soldc{text-align:center;padding:26px;border-radius:20px;border:2px solid var(--gold);background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--ac) 38%,transparent),var(--card) 68%);animation:pop .4s;display:grid;gap:14px;justify-items:center}
+.stamp{font-size:clamp(54px,9vw,110px);font-weight:800;line-height:1;letter-spacing:.1em;color:var(--gold);border:6px solid var(--gold);border-radius:14px;padding:0 26px;transform:rotate(-4deg);animation:stamp .6s cubic-bezier(.2,1.4,.4,1) both;text-shadow:0 0 30px color-mix(in srgb,var(--gold) 50%,transparent)}
+.sold-row{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap}.sold-row .to{letter-spacing:.3em;color:var(--mut);font-weight:700}
+.stu{display:block;width:min(220px,40vw);aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:3px solid var(--gold);box-shadow:0 12px 34px rgba(0,0,0,.5);background:var(--card2)}
+.sold-row .col{display:grid;gap:8px;justify-items:center}.sold-row b{font-size:22px}
+.tick{display:flex;align-items:center;height:38px;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;white-space:nowrap}
+.tick .tl{background:var(--red);color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:0 14px;height:100%;display:flex;align-items:center;flex:none}
+.trk{display:inline-flex;gap:48px;padding-left:24px;animation:mq var(--d,30s) linear infinite;will-change:transform}.trk em{color:var(--gold);font-style:normal;font-weight:700}
+@keyframes mq{to{transform:translateX(-50%)}}
+.auction-footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 8px;padding-top:16px;border-top:1px solid var(--bd)}
+/* results */
+.podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:14px;align-items:end;margin:18px 0}
+.pod{text-align:center;padding:16px 12px;border-radius:16px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--bd);display:grid;gap:6px;justify-items:center;animation:pop .4s}
+.pod.p1{border-color:var(--gold);padding-bottom:26px;box-shadow:0 0 40px color-mix(in srgb,var(--gold) 22%,transparent)}.pod .medal{font-size:38px}.pod .price{font-size:26px}
+.pod .stu{width:min(150px,90%)}.price{font-weight:800;color:var(--gold);font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:20px}.rank{font-size:24px;font-weight:800;color:var(--gold);text-align:center}
+.rrow{display:grid;grid-template-columns:44px 48px minmax(120px,1fr) auto auto;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--bd);content-visibility:auto;contain-intrinsic-size:auto 76px}
+/* overlays */
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(360px,90vw);display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--bd);box-shadow:8px 0 40px rgba(0,0,0,.5);transform:translateX(-105%);transition:transform .22s;z-index:20;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}.drawer.open{transform:none}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:19;opacity:0;pointer-events:none;transition:opacity .2s}.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:5px 0}.presets{display:flex;gap:6px;flex-wrap:wrap}
+.credit{margin-top:auto;padding-top:14px;border-top:1px solid var(--bd);text-align:center;font-size:12px;line-height:1.6;color:var(--mut)}.credit a{color:var(--gold)}
+.lb-overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px}
+.lb-panel{width:min(700px,100%);max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.live-leaderboard-btn{position:fixed;right:18px;bottom:18px;z-index:15;border-radius:999px;padding:12px 18px;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.cf{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:fall 2.6s ease-in forwards}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card2);color:var(--tx);border:1px solid var(--gold);padding:10px 18px;border-radius:12px;display:none;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@keyframes pop{0%{transform:scale(.9);opacity:.2}100%{transform:none;opacity:1}}
+@keyframes stamp{0%{transform:scale(3) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg);opacity:.8}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.stu{display:block;margin:0 auto;width:min(300px,80vw);aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:4px solid var(--ac);box-shadow:0 10px 30px rgba(0,0,0,.35);background:var(--bd)}
-.av.sq{border-radius:10px;width:52px;height:64px}
-.av.tl{width:84px;height:84px;border:4px solid var(--ac);box-shadow:0 0 0 3px var(--card),0 4px 12px rgba(0,0,0,.25)}
-.pos{width:56px;text-align:center;padding:8px 4px}
-.drawer{display:flex;flex-direction:column}
-.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:19;opacity:0;pointer-events:none;transition:opacity .2s}.drawer-backdrop.open{opacity:1;pointer-events:auto}
-.live-leaderboard-btn{position:fixed;right:16px;bottom:16px;z-index:15;box-shadow:0 6px 22px rgba(0,0,0,.25);border-radius:999px;padding:12px 17px;font-weight:750}
-.lb-overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.58);display:grid;place-items:center;padding:16px}.lb-panel{width:min(680px,100%);max-height:85vh;overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:0 15px 50px rgba(0,0,0,.35)}
-.auction-footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px;padding:14px;border-top:1px solid var(--bd)}.start-card{text-align:center;padding:22px}.start-btn{font-size:20px;font-weight:800;padding:15px 34px;min-width:min(280px,90%);border-radius:14px;letter-spacing:.5px}.credit{margin-top:auto;padding-top:14px;border-top:1px solid var(--bd);text-align:center;font-size:12px;line-height:1.6;color:var(--mut)}.credit a{color:var(--ac)}
-.chip.lead{cursor:pointer;background:var(--card);font-size:13px;padding:6px 12px}.chip.lead.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.lb-overlay .card{box-shadow:none}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:10px;display:none;z-index:9}
+@media(max-width:760px){.srow{grid-template-columns:28px 44px 1fr;}.srow .sp,.srow .ss{display:none}.podium{grid-template-columns:1fr}}
 #audienceView{display:none;position:fixed;inset:0;z-index:1000;background:#050806}
 #audienceView.active{display:block}
 #audienceFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050806}
@@ -77,10 +131,13 @@ button{transition:transform .12s,box-shadow .12s}button:hover:not(:disabled){tra
 body.audience-mode{overflow:hidden}
 </style></head>
 <body>
-<header><div class="top"><button onclick="openSet()">⚙ Settings</button><div class="row"><button id="projBtn" onclick="toggleProjector()">📺 Audience display</button><button onclick="bak()">Backup</button><label class="btn">Restore<input type="file" accept=".json" hidden onchange="rest(this)"></label></div></div><div class="hero"><label style="cursor:pointer" title="Tap to change logo"><span id="logo"></span><input type="file" accept="image/*" hidden onchange="pic(this,'l')"></label><h1 id="ttl"></h1></div></header>
+<header class="hdr" id="hdr">
+ <div class="act"><button onclick="openSet()">⚙ Settings</button><div class="row"><button id="projBtn" onclick="toggleProjector()">📺 Audience display</button><button onclick="bak()">⬇ Backup</button><label class="btn">⬆ Restore<input type="file" accept=".json" hidden onchange="rest(this)"></label></div></div>
+ <div class="brand"><label title="Click to change logo"><span id="logo"></span><input type="file" accept="image/*" hidden onchange="pic(this,'l')"></label><h1 id="ttl"></h1></div>
+ <nav class="nav" id="nav"></nav>
+</header>
 <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeSet()"></div><div id="drawer" class="drawer"></div>
-<div id="liveLeaderboard"></div><div id="modal"></div><button id="lbBtn" class="pri live-leaderboard-btn" onclick="showLiveLeaderboard()" hidden>🏆 Live leaderboard</button>
-<nav id="nav"></nav>
+<div id="liveLeaderboard"></div><div id="modal"></div><button id="lbBtn" class="gold live-leaderboard-btn" onclick="showLiveLeaderboard()" hidden>🏆 Live leaderboard</button>
 <main id="main"></main>
 <div id="toast"></div>
 <div id="audienceView" aria-hidden="true">
@@ -89,14 +146,51 @@ body.audience-mode{overflow:hidden}
 </div>
 <script>
 const $=id=>document.getElementById(id);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAGC=['#f5c542','#3fb6ff','#ff6b8b','#6fe0a0','#b48cff','#ff9a3c','#2fd1c5','#f06bd0'];
+const DEFTAGS=['Batsman','Bowler','All-rounder','Wicket-keeper'];
+const CATEGORIES=['Student','Alumni','Teacher','Ex-Staff','Staff'];
+const fresh=()=>({u:1,v:4,teams:[],players:[],tags:DEFTAGS.map((n,i)=>({id:uid(),name:n,color:TAGC[i]})),tab:'home',pool:'all',i:0,step:500000,amt:0,bf:null,flash:null,auctionStarted:false,finished:false,hist:[],lead:null,logo:null,title:'League Auction',th:{},haloColor:'#70e6a0',haloStrength:18,live:false});
 let S=null;try{S=JSON.parse(localStorage.getItem('auc7'))}catch(e){}
-S=S||{u:1,teams:[],players:[],tab:'home',pool:'player',i:0,step:500000,amt:0,bf:null,flash:null,auctionStarted:false,finished:false,hist:[]};
+S=S||fresh();
+S.teams=S.teams||[];S.players=S.players||[];
 S.auctionStarted=!!S.auctionStarted||!!(S.tab&&S.tab!=='home')||S.players.some(p=>p.status==='sold'||p.status==='unsold');S.finished=!!S.finished;
 S.flash=null;S.lead=null;S.hist=Array.isArray(S.hist)?S.hist:[];
 migrate(S);S.live=false;const tmp={t:'',p:''};
-const uid=()=>Math.random().toString(36).slice(2,9);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* ---- v1.4.0 state, autosave and projector sync ---- */
+const draft={pn:'',pb:'',pa:'',tn:'',tb:'',sel:[],pc:''};let HF={tag:'all',q:''};
+
+function migTags(o){
+ if(o.v>=2&&Array.isArray(o.tags)){
+  const oldVersion=o.v||0;
+  const alumniTag=o.tags.find(t=>String(t.name||'').trim().toLowerCase()==='alumni');
+  (o.players||[]).forEach(p=>{
+   if(!Array.isArray(p.tags))p.tags=[];
+   const hasLegacyAlumni=!!(alumniTag&&(p.tags||[]).includes(alumniTag.id));
+   // Version 3 always assigned Student by default; clear that default on upgrade.
+   if(oldVersion<4&&p.category==='Student')p.category='';
+   if(!CATEGORIES.includes(p.category)){
+    p.category=p.type==='alumni'||hasLegacyAlumni?'Alumni':'';
+    if(hasLegacyAlumni)p.tags=p.tags.filter(id=>id!==alumniTag.id);
+   }
+   delete p.type;
+  });
+  o.v=4;return;
+ }
+ const tags=[],by={};
+ const get=n=>{n=String(n||'').trim();if(!n)return null;const k=n.toLowerCase();if(!by[k]){by[k]={id:uid(),name:n,color:TAGC[tags.length%TAGC.length]};tags.push(by[k])}return by[k].id};
+ (o.players||[]).forEach(p=>{const t=[],r=get(p.role);if(r)t.push(r);p.tags=t;p.category=p.category||(p.type==='alumni'?'Alumni':'');delete p.role;delete p.type});
+ if(!tags.length)DEFTAGS.forEach(get);
+ const mp=v=>v==='player'?'all':v==='alumni'?'all':v;
+ o.pool=mp(o.pool)||'all';(o.hist||[]).forEach(a=>{if(a.pool)a.pool=mp(a.pool)});
+ o.tags=tags;o.v=4;
+}
+function migrate(o){
+ if(!o.u){o.u=1;const k=1e5;(o.teams||[]).forEach(t=>{t.budget*=k;t.start*=k});(o.players||[]).forEach(p=>{p.base=(p.base||0)*k;if(p.price!=null)p.price*=k});o.step=(o.step||5)*k;o.amt=0;o.bf=null}
+ migTags(o);
+}
+
+/* ---- state, autosave and projector sync ---- */
 let REV=0,rc=0,savedRev=-1,dirty=false,_st=0,PN=0,EVT=null,busy=0,projWin=null,BC=null,histOpen=false,lastLogo=null;
 try{BC=new BroadcastChannel('auc7')}catch(e){}
 function bumpRev(){REV=Date.now()*1000+(++rc%1000)}
@@ -120,54 +214,85 @@ function toggleProjector(){
  if(active){if(frame.src==='about:blank')frame.src='projector.html';setTimeout(pub,250)}
  syncProjBtn();
 }
-function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2500)}
-const tm=id=>S.teams.find(t=>t.id==id),pl=id=>S.players.find(p=>p.id==id);
+function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+
+/* ---- helpers ---- */
+const tm=id=>S.teams.find(t=>t.id==id),pl=id=>S.players.find(p=>p.id==id),tg=id=>S.tags.find(t=>t.id===id);
 const ind=n=>{n=Math.round(n)||0;const s=String(Math.abs(n));let r=s.slice(-3),h=s.slice(0,-3);if(h)r=h.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+r;return(n<0?'-':'')+r};
 const sh=n=>{const a=Math.abs(n);return a>=1e7?+(n/1e7).toFixed(2)+' Cr':a>=1e5?+(n/1e5).toFixed(2)+' L':ind(n)};
 const L=n=>'₹'+sh(n),inr=n=>'₹'+ind(n),num=s=>parseInt(String(s).replace(/\D/g,''))||0;
 function fmt(el){const v=num(el.value);el.value=v?ind(v):''}
 const cnt=s=>S.players.filter(p=>p.status==s).length;
-const av=(s,n,c='')=>s?`<img class="av ${c}" decoding="async" src="${esc(s)}" alt="">`:`<div class="av ph ${c}">${esc((n||'?')[0])}</div>`;
-const stu=p=>p.photo?`<img class="stu" decoding="async" src="${esc(p.photo)}" alt="">`:`<div class="stu ph" style="font-size:80px">${esc((p.name||'?')[0])}</div>`;
-const queue=()=>S.players.filter(p=>S.pool=='unsold'?p.status=='unsold':p.type==S.pool&&p.status=='pending');
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+const tcol=t=>`hsl(${hue(t.name)} 78% 62%)`;
+const tagH=t=>`<span class="tag" style="--tc:${esc(t.color)}">${esc(t.name)}</span>`;
+const categoryH=p=>CATEGORIES.includes(p.category)?`<span class="category-tag">CATEGORY · ${esc(p.category)}</span>`:'';
+const ptags=p=>(p.tags||[]).map(tg).filter(Boolean).map(tagH).join('');
+const av=(s,n,c='',st='')=>s?`<img class="av ${c}" decoding="async" src="${esc(s)}" alt="" style="${st}">`:`<div class="av ph ${c}" style="${st}">${esc((n||'?')[0])}</div>`;
+const stu=p=>p.photo?`<img class="stu" decoding="async" src="${esc(p.photo)}" alt="">`:`<div class="stu ph" style="font-size:70px">${esc((p.name||'?')[0])}</div>`;
+const inPool=p=>S.pool==='unsold'?p.status==='unsold':(p.status==='pending'&&(S.pool==='all'||(p.tags||[]).includes(S.pool)));
+const queue=()=>S.players.filter(inPool);
+const poolName=k=>k==='all'?'All players':k==='unsold'?'Unsold round':(tg(k)||{name:'Pool'}).name;
+const V={};
+const none=t=>`<p class="mut" style="padding:8px 2px">${t}</p>`;
+const blurBtn=()=>{const a=document.activeElement;if(a&&a.tagName==='BUTTON')a.blur()};
 
-function pic(el,k){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const m=k=='p'?480:k=='l'?400:240,s=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);const d=c.toDataURL(k=='l'?'image/png':'image/jpeg',.8);if(k=='l'){S.logo=d;render();return}tmp[k]=d;const v=$('pv'+k);v.src=d;v.style.display='block'};i.src=r.result};r.readAsDataURL(f)}
+const enc=(c,k)=>{let d=c.toDataURL('image/webp',.82);if(d.indexOf('data:image/webp')!==0)d=c.toDataURL(k==='l'?'image/png':'image/jpeg',.8);return d};
+function pic(el,k){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const m=k=='p'?480:k=='l'?420:200,s=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s)||1;c.height=Math.round(i.height*s)||1;c.getContext('2d').drawImage(i,0,0,c.width,c.height);const d=enc(c,k);if(k=='l'){S.logo=d;render();return}tmp[k]=d;const v=$('pv'+k);if(v){v.src=d;v.style.display='block'}};i.src=r.result};r.readAsDataURL(f);el.value=''}
 
-function addTeam(){const n=$('tn').value.trim(),b=num($('tb').value);if(!n||!b)return toast('Enter team name and budget in rupees');S.teams.push({id:uid(),name:n,photo:tmp.t,budget:b,start:b});tmp.t='';render()}
-function addPlayer(){const n=$('pn').value.trim();if(!n)return toast('Enter a name');S.players.push({id:uid(),name:n,photo:tmp.p,role:$('pr').value,ach:$('pa').value.trim(),base:num($('pb').value),type:$('py').value,status:'pending'});tmp.p='';render()}
+/* ---- setup actions ---- */
+function syncDraft(){['pn','pb','pa','tn','tb','pc'].forEach(k=>{const e=$(k);if(e)draft[k]=e.value})}
+function addTeam(){const n=$('tn').value.trim(),b=num($('tb').value);if(!n||!b)return toast('Enter team name and budget in rupees');S.teams.push({id:uid(),name:n,photo:tmp.t,budget:b,start:b});tmp.t='';draft.tn=draft.tb='';render()}
+function addPlayer(){const n=$('pn').value.trim();if(!n)return toast('Enter a name');S.players.push({id:uid(),name:n,photo:tmp.p,category:$('pc').value||'',tags:draft.sel.filter(tg),ach:$('pa').value.trim(),base:num($('pb').value),status:'pending'});tmp.p='';draft.pn=draft.pb=draft.pa='';draft.pc='';render()}
 function del(id){S.players=S.players.filter(p=>p.id!=id);render()}
 function delTeam(id){if(S.players.some(p=>p.team==id))return toast('Release its players first');S.teams=S.teams.filter(t=>t.id!=id);render()}
 function setBal(id,v){tm(id).budget=num(v);render()}
+function mkTag(n,c){n=String(n||'').trim();if(!n)return null;const ex=S.tags.find(t=>t.name.toLowerCase()===n.toLowerCase());if(ex)return ex;const t={id:uid(),name:n,color:c||TAGC[S.tags.length%TAGC.length]};S.tags.push(t);return t}
+function addTagCard(){syncDraft();const t=mkTag($('ttn').value,$('ttc').value);if(!t)return toast('Type a tag name');render()}
+function addTagForm(){syncDraft();const t=mkTag($('ntn').value);if(!t)return toast('Type a tag name');if(!draft.sel.includes(t.id))draft.sel.push(t.id);render()}
+function togSel(id){syncDraft();const i=draft.sel.indexOf(id);if(i<0)draft.sel.push(id);else draft.sel.splice(i,1);render()}
+function renTag(id,v){const t=tg(id);v=v.trim();if(!t||!v)return render();t.name=v;render()}
+function colTag(id,v){const t=tg(id);if(t){t.color=v;render()}}
+function delTag(id,ok){const n=S.players.filter(p=>(p.tags||[]).includes(id)).length;if(n&&!ok)return askConfirm('Remove this tag?\n\nIt is used by '+n+' player'+(n>1?'s':'')+'. The players stay; only the tag is removed.',()=>delTag(id,true),'Yes, remove tag');S.players.forEach(p=>{p.tags=(p.tags||[]).filter(x=>x!==id)});S.tags=S.tags.filter(t=>t.id!==id);draft.sel=draft.sel.filter(x=>x!==id);if(HF.tag===id)HF.tag='all';if(S.pool===id){S.pool='all';S.i=0}render()}
+const homeList=()=>{const q=HF.q.trim().toLowerCase();return S.players.filter(p=>(HF.tag==='all'||(p.tags||[]).includes(HF.tag))&&(!q||p.name.toLowerCase().includes(q)||(p.ach||'').toLowerCase().includes(q)))};
+function setHF(k,v){HF[k]=v;if(k==='tag')render();else{const e=$('plist');if(e)e.innerHTML=plistHTML()}}
+function place(id,pos){const p=pl(id);if(!p)return;const rest=homeList().filter(x=>x!==p);const k=Math.max(0,Math.min(rest.length,(parseInt(pos)||1)-1));S.players.splice(S.players.indexOf(p),1);if(k>=rest.length){const last=rest[rest.length-1];S.players.splice(last?S.players.indexOf(last)+1:S.players.length,0,p)}else S.players.splice(S.players.indexOf(rest[k]),0,p);render()}
+function mv(id,d){const i=homeList().findIndex(x=>x.id===id);place(id,i+1+d)}
+
+/* ---- auction flow ---- */
 function go(t){if(t==='results'&&!S.finished)return toast('Finish the auction to view results');S.tab=t;S.flash=null;render()}
-function startAuction(){if(!S.teams.length)return toast('Add at least one team first');if(S.finished)return toast('This auction has already been finished');S.auctionStarted=true;S.tab='auction';S.pool='player';S.i=0;S.flash=null;render()}
-function endAuction(){if(!S.auctionStarted)return; if(!confirm('End this auction and open the final leaderboard? You can still return Home, but bidding will be locked.'))return;S.finished=true;S.live=false;S.flash=null;S.tab='results';render()}
-function resetAuction(){if(!confirm('Start a completely new auction? This permanently clears all teams, players, bids, uploaded logos, title and colour settings from this app. Export results or create a JSON backup first if you want to keep them.'))return;S={u:1,teams:[],players:[],tab:'home',pool:'player',i:0,step:500000,amt:0,bf:null,flash:null,auctionStarted:false,finished:false,hist:[],lead:null,logo:null,title:'League Auction',th:{},haloColor:'#70e6a0',haloStrength:18,live:false};tmp.t='';tmp.p='';EVT=null;busy=0;closeModal();closeSet();closeLiveLeaderboard();applyTheme();render();toast('Fresh auction workspace ready')}
+function startAuction(){if(!S.teams.length)return toast('Add at least one team first');if(!S.players.length)return toast('Add at least one player first');if(S.finished)return toast('This auction has already been finished');S.auctionStarted=true;S.tab='auction';S.pool='all';S.i=0;S.flash=null;render()}
+function endAuction(){if(!S.auctionStarted)return;askConfirm('End this auction and open the final leaderboard?\n\nYou can still go back Home, but bidding will be locked.',()=>{S.finished=true;S.live=false;S.flash=null;S.tab='results';render()},'Yes, end auction')}
+function resetAuction(){askConfirm('Start a completely new auction?\n\nThis permanently clears all teams, players, tags, bids, logo, title and colour settings from this app. Export results or create a backup first if you want to keep them.',()=>{S=fresh();tmp.t='';tmp.p='';draft.pn=draft.pb=draft.pa=draft.tn=draft.tb='';draft.sel=[];HF={tag:'all',q:''};EVT=null;busy=0;closeModal();closeSet();closeLiveLeaderboard();applyTheme();render();toast('Fresh auction workspace ready')},'Yes, start new')}
+function setPool(k){S.pool=k;S.i=0;S.flash=null;render()}
+function startBid(){S.live=true;render()}
+function nextPlayer(){S.flash=null;render()}
+function bidUpdate(){const a=$('bidAmt');if(!a){render();return}a.textContent=inr(S.amt);const sx=$('bidShort');if(sx)sx.textContent=L(S.amt);S.teams.forEach(t=>{const b=$('tb-'+t.id);if(!b)return;const ok=t.budget>=S.amt;b.disabled=!ok;const af=b.querySelector('.after');if(af)af.textContent=ok?'→ '+L(t.budget-S.amt)+' after buying':'Not enough'});syncLead();a.style.animation='none';void a.offsetWidth;a.style.animation='';pub();save()}
+function bump(d){if(!S.live||S.flash)return;blurBtn();S.amt=Math.max(0,S.amt+d*S.step);bidUpdate()}
+function setStep(n){blurBtn();S.step=n;document.querySelectorAll('.stepb').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));save()}
+function leadBtn(){const t=tm(S.lead);return{html:t?`SELL to ${esc(t.name)} · ${inr(S.amt)} <kbd>Enter</kbd>`:'Pick the bidding team to sell',dis:!t||t.budget<S.amt}}
+function syncLead(){const b=$('sellLead');if(!b)return;const x=leadBtn();b.innerHTML=x.html;b.disabled=x.dis}
+function setLead(tid,force){if(!S.live)return;blurBtn();S.lead=force?tid:(S.lead===tid?null:tid);document.querySelectorAll('.chip.lead').forEach(b=>b.classList.toggle('on',b.dataset.t===S.lead));syncLead();pub();save()}
+function sellLead(){if(S.lead)sell(S.lead)}
+function sell(tid){const now=Date.now();if(now-busy<700||S.flash||!S.live||S.finished)return;const q=queue(),p=q[S.i%q.length],t=tm(tid);if(!p||!t||p.status==='sold'||S.bf!==p.id)return;if(t.budget<S.amt)return toast('Not enough budget');busy=now;const price=S.amt;logAct({k:'sale',pid:p.id,tid,price,prev:p.status,pool:S.pool,i:S.i});t.budget-=price;Object.assign(p,{status:'sold',team:tid,price});S.flash=p.id;S.lead=null;render();confetti()}
+function unsold(id){const now=Date.now();if(now-busy<500||S.flash||S.finished)return;const p=pl(id);if(!p||p.status!=='pending')return;busy=now;logAct({k:'unsold',pid:id,prev:p.status,pool:S.pool,i:S.i});p.status='unsold';S.lead=null;S.live=false;EVT={id:uid(),k:'unsold',pid:id,at:Date.now()};render()}
+function skip(){const q=queue();if(q.length<2)return toast('No other player in this pool');const now=Date.now();if(now-busy<300||S.flash||S.finished)return;busy=now;logAct({k:'skip',pid:q[S.i%q.length].id,pool:S.pool,from:S.i});S.i++;S.lead=null;render()}
+function reauc(pool,id){S.pool=pool;S.tab='auction';S.i=Math.max(0,queue().findIndex(p=>p.id==id));S.flash=null;render()}
+
+/* ---- history & undo ---- */
 function logAct(a){S.hist.push(Object.assign({id:uid(),t:Date.now(),undone:false},a));if(S.hist.length>300)S.hist.splice(0,S.hist.length-300)}
 const actText=a=>{const p=pl(a.pid),t=tm(a.tid),n=p?p.name:'(removed)';return a.k==='sale'?'SOLD · '+n+' → '+(t?t.name:'?')+' · '+inr(a.price):a.k==='unsold'?'UNSOLD · '+n:'SKIPPED · '+n};
 const lastAct=()=>[...S.hist].reverse().find(a=>!a.undone);
 const hasUndo=()=>!!lastAct();
-const lastLine=()=>{const a=lastAct();return a?`<p class="mut" style="text-align:center;margin:0 0 10px">Last action: ${esc(actText(a))}</p>`:''};
-function auctionFooter(){return S.finished?'':`<div class="auction-footer"><button onclick="go('home')">⌂ Home</button><button onclick="showHistory()">↶ History${S.hist.length?' ('+S.hist.length+')':''}</button><button class="danger" onclick="endAuction()">🏁 End auction</button></div>${lastLine()}`}
-function showLiveLeaderboard(){const sold=S.players.filter(p=>p.status==='sold').sort((a,b)=>b.price-a.price);const box=$('liveLeaderboard');box.innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeLiveLeaderboard()"><section class="lb-panel"><div class="row" style="justify-content:space-between"><h2>🏆 Live leaderboard</h2><button onclick="closeLiveLeaderboard()">✕ Close</button></div><p class="mut">Break-time view · Auction remains active</p><h3>Highest bids</h3>${sold.slice(0,10).map((p,i)=>`<div class="card row"><b class="rank">${i+1}</b>${av(p.photo,p.name,'sq')}<div style="flex:1;min-width:100px"><b>${esc(p.name)}</b><div class="mut">${esc(p.role||'')}${p.type==='alumni'?' · Alumni':''}</div></div><span>${esc((tm(p.team)||{}).name||'')}</span><b class="price">${L(p.price)}</b></div>`).join('')||none('No players sold yet.')}</section></div>`}
-function closeLiveLeaderboard(){histOpen=false;$('liveLeaderboard').innerHTML=''}
-function closeSet(){$('drawer').classList.remove('open');$('drawerBackdrop').classList.remove('open')}
-function removeLogo(){S.logo=null;save();$('logo').innerHTML='<span class="logoph">+ Logo</span>';toast('Logo removed')}
-function setPool(k){S.pool=k;S.i=0;S.flash=null;render()}
-function bidUpdate(){const a=$('bidAmt');if(!a){render();return}a.textContent=inr(S.amt);const sx=$('bidShort');if(sx)sx.textContent=L(S.amt);S.teams.forEach(t=>{const b=$('tb-'+t.id);if(!b)return;const ok=t.budget>=S.amt;b.disabled=!ok;const af=b.querySelector('.after');if(af)af.textContent=ok?'→ '+L(t.budget-S.amt)+' after buying':'Not enough'});a.style.animation='none';void a.offsetWidth;a.style.animation='';pub();save()}
-function bump(d){if(!S.live||S.flash)return;S.amt=Math.max(0,S.amt+d*S.step);bidUpdate()}
-function setStep(n){S.step=n;document.querySelectorAll('.stepb').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));save()}
-function setLead(tid){if(!S.live)return;S.lead=S.lead===tid?null:tid;document.querySelectorAll('.chip.lead').forEach(b=>b.classList.toggle('on',b.dataset.t===S.lead));pub();save()}
-function sell(tid){const now=Date.now();if(now-busy<700||S.flash||!S.live||S.finished)return;const q=queue(),p=q[S.i%q.length],t=tm(tid);if(!p||!t||p.status==='sold'||S.bf!==p.id)return;if(t.budget<S.amt)return toast('Not enough budget');busy=now;const price=S.amt;logAct({k:'sale',pid:p.id,tid,price,prev:p.status,pool:S.pool,i:S.i});t.budget-=price;Object.assign(p,{status:'sold',team:tid,price});S.flash=p.id;S.lead=null;render();confetti()}
-function unsold(id){const now=Date.now();if(now-busy<500||S.flash||S.finished)return;const p=pl(id);if(!p||p.status!=='pending')return;busy=now;logAct({k:'unsold',pid:id,prev:p.status,pool:S.pool,i:S.i});p.status='unsold';S.lead=null;S.live=false;EVT={id:uid(),k:'unsold',pid:id,at:Date.now()};render()}
-function skip(){const q=queue();if(q.length<2)return toast('No other player in this pool');const now=Date.now();if(now-busy<300||S.flash||S.finished)return;busy=now;logAct({k:'skip',pid:q[S.i%q.length].id,pool:S.pool,from:S.i});S.i++;S.lead=null;render()}
-function undo(id){const p=pl(id);if(!p||p.status!=='sold')return;let a=[...S.hist].reverse().find(x=>x.k==='sale'&&x.pid===id&&!x.undone);if(!a){a={id:uid(),t:Date.now(),k:'sale',pid:id,tid:p.team,price:p.price,prev:'pending',pool:p.type,i:0,undone:false};S.hist.push(a)}undoAct(a.id)}
+function undo(id){const p=pl(id);if(!p||p.status!=='sold')return;let a=[...S.hist].reverse().find(x=>x.k==='sale'&&x.pid===id&&!x.undone);if(!a){a={id:uid(),t:Date.now(),k:'sale',pid:id,tid:p.team,price:p.price,prev:'pending',pool:'all',i:0,undone:false};S.hist.push(a)}undoAct(a.id)}
 function undoLast(){const a=lastAct();if(!a)return toast('Nothing to undo');undoAct(a.id)}
 function undoAct(hid,ok){
  const a=S.hist.find(x=>x.id===hid);if(!a||a.undone)return;const p=pl(a.pid),reopen=histOpen;
+ if(a.pool&&a.pool!=='all'&&a.pool!=='unsold'&&!tg(a.pool))a.pool='all';
  if(a.k==='sale'){
   if(!p||p.status!=='sold'||p.team!==a.tid||p.price!==a.price)return toast('This sale can no longer be reversed');
   const t=tm(a.tid);
-  if(!ok)return askConfirm('Reverse this sale?\n\n'+p.name+' → '+(t?t.name:'team')+' for '+inr(a.price)+'\n'+(t?t.name:'The team')+' gets '+inr(a.price)+' back and '+p.name+' returns to the auction.',()=>undoAct(hid,true));
+  if(!ok)return askConfirm('Reverse this sale?\n\n'+p.name+' → '+(t?t.name:'team')+' for '+inr(a.price)+'\n'+(t?t.name:'The team')+' gets '+inr(a.price)+' back and '+p.name+' returns to the auction.',()=>undoAct(hid,true),'Yes, reverse sale');
   if(t)t.budget+=a.price;
   Object.assign(p,{status:a.prev||'pending',team:null,price:null});
   a.undone=true;S.flash=null;S.tab='auction';S.pool=a.pool||S.pool;S.i=Math.max(0,queue().findIndex(x=>x.id===p.id));S.bf=p.id;S.amt=a.price;S.live=true;S.lead=a.tid;
@@ -176,92 +301,142 @@ function undoAct(hid,ok){
   p.status=a.prev||'pending';a.undone=true;S.flash=null;S.tab='auction';S.pool=a.pool||S.pool;S.i=Math.max(0,queue().findIndex(x=>x.id===p.id));S.bf=null;S.live=false;S.lead=null;EVT=null;
  }else{
   if(lastAct()!==a)return toast('Undo the newer actions first');
-  a.undone=true;S.flash=null;S.tab='auction';S.pool=a.pool;S.i=a.from;S.bf=null;S.live=false;S.lead=null;
+  a.undone=true;S.flash=null;S.tab='auction';S.pool=a.pool||'all';S.i=a.from;S.bf=null;S.live=false;S.lead=null;
  }
  render();toast('Undone: '+actText(a));if(reopen)showHistory();
 }
-function askConfirm(msg,yes){$('modal').innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeModal()"><section class="lb-panel" style="max-width:460px"><h3>Please confirm</h3><p style="white-space:pre-line;margin:8px 0 14px">${esc(msg)}</p><div class="row c"><button onclick="closeModal()">Cancel</button><button class="danger" id="mYes">Yes, reverse sale</button></div></section></div>`;const b=$('mYes');b.onclick=()=>{closeModal();yes()};b.focus()}
+function askConfirm(msg,yes,label){$('modal').innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeModal()"><section class="lb-panel" style="max-width:480px"><h3 style="margin-bottom:8px">Please confirm</h3><p style="white-space:pre-line;margin:8px 0 16px">${esc(msg)}</p><div class="row c"><button onclick="closeModal()">Cancel</button><button class="danger" id="mYes">${esc(label||'Yes')}</button></div></section></div>`;const b=$('mYes');b.onclick=()=>{closeModal();yes()};b.focus()}
 function closeModal(){$('modal').innerHTML=''}
 function showHistory(){histOpen=true;const h=[...S.hist].reverse().slice(0,15),last=lastAct();
- $('liveLeaderboard').innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeLiveLeaderboard()"><section class="lb-panel"><div class="row" style="justify-content:space-between"><h2>↶ Auction history</h2><button onclick="closeLiveLeaderboard()">✕ Close</button></div><p class="mut">Recent actions · newest first</p><div class="row" style="margin-bottom:10px"><button class="pri" onclick="undoLast()" ${last?'':'disabled'}>↶ Undo last action</button></div>${h.map(a=>`<div class="card row" style="margin:0 0 8px;${a.undone?'opacity:.55':''}"><span class="mut" style="min-width:74px">${new Date(a.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><div style="flex:1;min-width:150px">${esc(actText(a))}${a.undone?' <span class="chip">undone</span>':''}</div>${a.undone?'':`<button class="danger" onclick="undoAct('${a.id}')" ${a.k==='skip'&&last!==a?'disabled':''}>Undo</button>`}</div>`).join('')||none('No actions yet.')}</section></div>`}
-function reauc(pool,id){S.pool=pool;S.tab='auction';S.i=Math.max(0,queue().findIndex(p=>p.id==id));S.flash=null;render()}
+ $('liveLeaderboard').innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeLiveLeaderboard()"><section class="lb-panel"><div class="row" style="justify-content:space-between"><h2>↶ Auction history</h2><button onclick="closeLiveLeaderboard()">✕ Close</button></div><p class="mut">Recent actions · newest first</p><div class="row" style="margin:10px 0"><button class="pri" onclick="undoLast()" ${last?'':'disabled'}>↶ Undo last action</button></div>${h.map(a=>`<div class="trow" style="grid-template-columns:78px 1fr auto;${a.undone?'opacity:.55':''}"><span class="mut">${new Date(a.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><div>${esc(actText(a))}${a.undone?' <span class="chip">undone</span>':''}</div>${a.undone?'<span></span>':`<button class="danger" onclick="undoAct('${a.id}')" ${a.k==='skip'&&last!==a?'disabled':''}>Undo</button>`}</div>`).join('')||none('No actions yet.')}</section></div>`}
+function showLiveLeaderboard(){const sold=S.players.filter(p=>p.status==='sold').sort((a,b)=>b.price-a.price);$('liveLeaderboard').innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeLiveLeaderboard()"><section class="lb-panel"><div class="row" style="justify-content:space-between"><h2>🏆 Live leaderboard</h2><button onclick="closeLiveLeaderboard()">✕ Close</button></div><p class="mut" style="margin-bottom:10px">Break-time view · auction stays active</p>${sold.slice(0,10).map((p,i)=>`<div class="rrow" style="grid-template-columns:36px 48px 1fr auto auto"><b class="rank">${i+1}</b>${av(p.photo,p.name,'sq')}<div><b>${esc(p.name)}</b><div class="tags">${categoryH(p)}${ptags(p)}</div></div><span>${esc((tm(p.team)||{}).name||'')}</span><b class="price">${L(p.price)}</b></div>`).join('')||none('No players sold yet.')}</section></div>`}
+function closeLiveLeaderboard(){histOpen=false;$('liveLeaderboard').innerHTML=''}
+function closeSet(){$('drawer').classList.remove('open');$('drawerBackdrop').classList.remove('open')}
+function removeLogo(){S.logo=null;save();lastLogo='';$('logo').innerHTML='<span class="logoph">+ Logo</span>';toast('Logo removed')}
 
-const row=(p,act='')=>`<div class="card row" style="margin:0 0 8px">${av(p.photo,p.name,'sq')}<div style="flex:1;min-width:140px"><b>${esc(p.name)}</b> <span class="chip">${esc(p.role)}</span><div class="mut">${esc(p.ach)}</div></div>${p.status=='sold'?`<span class="chip">Sold · ${esc((tm(p.team)||{}).name||'?')} · ${L(p.price)}</span>`:`<span class="chip">${p.status}</span>`}${act}</div>`;
-const none=t=>`<p class="mut">${t}</p>`;
-const V={};
+/* ---- views ---- */
+const stat=p=>p.status==='sold'?`<span class="chip ok">SOLD · ${esc((tm(p.team)||{}).name||'?')} · ${L(p.price)}</span>`:p.status==='unsold'?'<span class="chip warn">UNSOLD</span>':'<span class="chip">Pending</span>';
+const srow=(p,i,act='')=>`<div class="srow"><span class="no">${i+1}</span>${av(p.photo,p.name,'sq')}<div><b>${esc(p.name)}</b><div class="tags" style="margin-top:3px">${categoryH(p)}${ptags(p)}</div>${p.ach?`<div class="mut">${esc(p.ach)}</div>`:''}</div><div class="sp"><div class="mut">Base</div><b>${L(p.base)}</b></div><div class="ss">${stat(p)}</div><div class="sa">${act}</div></div>`;
+const ctl=(p,i)=>`<button onclick="mv('${p.id}',-1)" title="Move up">▲</button><button onclick="mv('${p.id}',1)" title="Move down">▼</button><input class="pos" inputmode="numeric" value="${i+1}" onchange="place('${p.id}',this.value)" title="Auction order position"><button class="danger" onclick="del('${p.id}')" title="Remove player">✕</button>`;
+function plistHTML(){const l=homeList();return l.map((p,i)=>srow(p,i,p.status==='pending'?ctl(p,i):'')).join('')||none(S.players.length?'No players match this filter.':'No players yet — add the first one above.')}
+const tcard=t=>{const pct=Math.max(0,Math.min(100,t.start?t.budget/t.start*100:0));return `<div class="tcard" style="--tc:${tcol(t)}">${av(t.photo,t.name,'tl')}<b>${esc(t.name)}</b><span class="mut">${inr(t.budget)} <span style="opacity:.7">of ${L(t.start)}</span></span><div class="pbar"><i style="--w:${pct}%"></i></div><button class="danger" style="grid-column:1/-1;justify-self:end;padding:3px 10px;font-size:12px" onclick="delTeam('${t.id}')">Remove</button></div>`};
+const tagRow=t=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><input type="color" value="${esc(t.color)}" onchange="colTag('${t.id}',this.value)" title="Tag colour"><input class="tagin" value="${esc(t.name)}" onchange="renTag('${t.id}',this.value)"><span class="mut" style="white-space:nowrap" title="players with this tag">${S.players.filter(p=>(p.tags||[]).includes(t.id)).length}</span><button class="danger" onclick="delTag('${t.id}')" title="Delete tag">✕</button></div>`;
 
-V.home=()=>`<div class="card"><h3>Add team</h3><div class="f"><input id="tn" placeholder="Team name"><input id="tb" inputmode="numeric" placeholder="Budget in ₹ (e.g. 1,00,00,000)" oninput="fmt(this)"></div><div class="row" style="margin:8px 0"><input type="file" accept="image/*" style="flex:1" onchange="pic(this,'t')"><img id="pvt" class="av" style="display:none" alt=""></div><button class="pri" onclick="addTeam()">Add team</button></div>
-<div class="card"><h3>Teams (${S.teams.length})</h3>${S.teams.length?`<div class="grid">${S.teams.map(t=>`<div class="card tb" style="margin:0">${av(t.photo,t.name,'big')}<b>${esc(t.name)}</b><span class="mut">${inr(t.budget)} left</span><button class="danger" onclick="delTeam('${t.id}')">Remove</button></div>`).join('')}</div>`:none('No teams yet.')}</div>
-<div class="card"><h3>Add student or alumni</h3><div class="f"><input id="pn" placeholder="Name"><select id="pr"><option>Batsman</option><option>Bowler</option><option>All-rounder</option><option>Wicket-keeper</option></select><select id="py"><option value="player">Student</option><option value="alumni">Alumni</option></select><input id="pb" inputmode="numeric" placeholder="Base price in ₹ (e.g. 1,00,000)" oninput="fmt(this)"></div><input id="pa" placeholder="Achievements" style="margin-top:8px"><div class="row" style="margin:8px 0"><input type="file" accept="image/*" style="flex:1" onchange="pic(this,'p')"><img id="pvp" class="av sq" style="display:none" alt=""></div><button class="pri" onclick="addPlayer()">Add</button></div>
-<h3>Students (${S.players.filter(p=>p.type=='player').length})</h3>${S.players.filter(p=>p.type=='player').map(p=>row(p,p.status=='pending'?ctl(p)+`<button class="danger" onclick="del('${p.id}')">✕</button>`:'')).join('')||none('No students yet.')}
-<h3 style="margin-top:18px">Alumni (${S.players.filter(p=>p.type=='alumni').length})</h3>${S.players.filter(p=>p.type=='alumni').map(p=>row(p,p.status=='pending'?ctl(p)+`<button class="danger" onclick="del('${p.id}')">✕</button>`:'')).join('')||none('No alumni yet.')}
-<div class="card start-card"><h2>${S.finished?'Auction completed':S.auctionStarted?'Auction in progress':'Ready to begin?'}</h2><p class="mut">${S.finished?'The final leaderboard is available.':S.auctionStarted?'Return to the live auction whenever you are ready.':'When your teams and players are ready, start the live auction.'}</p>${S.finished?`<div class="row c"><button class="pri" onclick="go('results')">🏆 View leaderboard</button><button class="danger" onclick="resetAuction()">＋ Start another auction</button></div>`:`<button class="pri start-btn" onclick="${S.auctionStarted?"go('auction')":"startAuction()"}">${S.auctionStarted?'▶ RESUME AUCTION':'▶ START AUCTION'}</button>`}</div>`;
+V.home=()=>{
+ const purse=S.teams.reduce((a,t)=>a+t.start,0);
+ const stats=[[S.teams.length,'Teams'],[S.players.length,'players'],[S.tags.length,'Tags'],[L(purse),'Total purse']].map(([b,l])=>`<div class="stat"><b>${b}</b><span>${l}</span></div>`).join('');
+ const start=`<div class="go"><div><h2>${S.finished?'Auction completed':S.auctionStarted?'Auction in progress':'Ready to begin?'}</h2><p class="mut" style="margin:4px 0 0">${S.finished?'The final leaderboard is available.':S.auctionStarted?'Return to the live auction whenever you are ready.':'Add teams and players, then start the live auction.'}</p></div>${S.finished?`<div class="row"><button class="gold big" onclick="go('results')">🏆 View leaderboard</button><button class="danger" onclick="resetAuction()">＋ Start another auction</button></div>`:`<button class="gold big" onclick="${S.auctionStarted?"go('auction')":"startAuction()"}">${S.auctionStarted?'▶ RESUME AUCTION':'▶ START AUCTION'}</button>`}</div>`;
+ const teamsCard=`<div class="card"><h3 class="sh">Teams</h3><div class="f"><input id="tn" placeholder="Team name" value="${esc(draft.tn)}"><input id="tb" inputmode="numeric" placeholder="Budget in ₹ (e.g. 1,00,00,000)" value="${esc(draft.tb)}" oninput="fmt(this)"></div><div class="row" style="margin:10px 0"><input type="file" accept="image/*" style="flex:1;min-width:0" onchange="pic(this,'t')"><img id="pvt" class="av" ${tmp.t?`src="${tmp.t}"`:''} style="display:${tmp.t?'block':'none'}" alt=""><button class="pri" onclick="addTeam()">＋ Add team</button></div>${S.teams.length?`<div class="tgrid">${S.teams.map(tcard).join('')}</div>`:none('No teams yet.')}</div>`;
+ const selTags=S.tags.map(t=>`<button class="tag ${draft.sel.includes(t.id)?'sel':''}" style="--tc:${esc(t.color)}" onclick="togSel('${t.id}')">${esc(t.name)}</button>`).join('');
+ const studCard=`<div class="card"><h3 class="sh">Add player</h3><div class="f"><input id="pn" placeholder="Name" value="${esc(draft.pn)}"><label><span class="lbl">Category (optional)</span><select id="pc" onchange="draft.pc=this.value"><option value="" ${!draft.pc?'selected':''}>No category</option>${CATEGORIES.map(c=>`<option value="${c}" ${draft.pc===c?'selected':''}>${c}</option>`).join('')}</select></label><input id="pb" inputmode="numeric" placeholder="Base price in ₹ (e.g. 1,00,000)" value="${esc(draft.pb)}" oninput="fmt(this)"></div><input id="pa" placeholder="Achievements" value="${esc(draft.pa)}" style="margin-top:10px"><div class="lbl" style="margin:12px 0 6px">Tags</div><div class="tags">${selTags||'<span class="mut">No tags yet – create one below.</span>'}</div><div class="row" style="margin:8px 0;flex-wrap:nowrap"><input id="ntn" placeholder="New tag…" style="max-width:200px" onkeydown="if(event.key==='Enter')addTagForm()"><button onclick="addTagForm()">＋ Add tag</button></div><div class="row" style="margin:8px 0"><input type="file" accept="image/*" style="flex:1;min-width:0" onchange="pic(this,'p')"><img id="pvp" class="av sq" ${tmp.p?`src="${tmp.p}"`:''} style="display:${tmp.p?'block':'none'}" alt=""><button class="pri" onclick="addPlayer()">＋ Add player</button></div></div>`;
+ const tagsCard=`<div class="card"><h3 class="sh">Manage tags</h3><p class="mut" style="margin:0 0 10px">Create separate skill or role labels – batting, bowling, all-rounder, year, house, and more. Player category is selected separately. Rename or recolour them any time; you can auction one tag at a time.</p>${S.tags.map(tagRow).join('')||none('No tags yet.')}<div class="row" style="flex-wrap:nowrap;margin-top:10px"><input type="color" id="ttc" value="${TAGC[S.tags.length%TAGC.length]}" title="Colour"><input id="ttn" placeholder="New tag name" onkeydown="if(event.key==='Enter')addTagCard()"><button class="pri" onclick="addTagCard()">＋ Add</button></div></div>`;
+ const filt=`<div class="pills"><button class="pill ${HF.tag==='all'?'on':''}" onclick="setHF('tag','all')">All <i>${S.players.length}</i></button>${S.tags.map(t=>`<button class="pill ${HF.tag===t.id?'on':''}" style="--tc:${esc(t.color)}" onclick="setHF('tag','${t.id}')">${esc(t.name)} <i>${S.players.filter(p=>(p.tags||[]).includes(t.id)).length}</i></button>`).join('')}</div>`;
+ const list=`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 class="sh" style="margin:0">players (${S.players.length})</h3><input placeholder="🔍 Search name or achievement" value="${esc(HF.q)}" oninput="setHF('q',this.value)" style="max-width:320px"></div>${filt}<p class="mut" style="margin:0 0 6px">The numbers show the auction order – use ▲ ▼ or type a position.</p><div id="plist">${plistHTML()}</div></div>`;
+ return `<div class="stack">${start}<div class="stats">${stats}</div><div class="cols">${teamsCard}${studCard}${tagsCard}</div>${list}</div>`;
+};
+
+function ticker(){const s=S.hist.filter(a=>a.k==='sale'&&!a.undone).slice(-8).reverse();if(!s.length)return '';const it=s.map(a=>`<span>🏏 <b>${esc((pl(a.pid)||{name:'?'}).name)}</b> → ${esc((tm(a.tid)||{name:'?'}).name)} <em>${inr(a.price)}</em></span>`).join('');return `<div class="tick"><div class="tl">LATEST SALES</div><div class="trk" style="--d:${Math.max(20,s.length*7)}s">${it}${it}</div></div>`}
+function auctionFooter(){return S.finished?'':`<div class="auction-footer"><button onclick="showHistory()">↶ History${S.hist.length?' ('+S.hist.length+')':''}</button><button class="danger" onclick="endAuction()">🏁 End auction</button></div>${lastLine()}`}
+const lastLine=()=>{const a=lastAct();return a?`<p class="mut" style="text-align:center;margin:0 0 6px">Last action: ${esc(actText(a))}</p>`:''};
 
 V.auction=()=>{
- let h=`<div class="row" style="margin-bottom:10px">${[['player','Students'],['alumni','Alumni'],['unsold','Unsold']].map(([k,l])=>`<button class="${S.pool==k?'on':''}" onclick="setPool('${k}')">${l}</button>`).join('')}</div>`;
- if(!S.teams.length)return h+'<div class="card">Add teams on the Home page first.</div>'+auctionFooter();
- if(S.flash){const p=pl(S.flash),t=tm(p.team);return h+`<div class="card sold"><h2 style="color:var(--ac)">SOLD!</h2>${stu(p)}<div class="row c" style="margin-top:12px"><span>sold to</span>${av(t.photo,t.name,'tl')}</div><h3 style="margin-top:8px">${esc(p.name)} → ${esc(t.name)}</h3><div class="amt" style="color:var(--gold);margin:0 auto">${inr(p.price)}</div><div class="row c" style="margin-top:10px"><button class="danger" onclick="undo('${p.id}')">↶ Undo sale</button><button class="pri" onclick="S.flash=null;render()">Next player</button></div></div>`+auctionFooter()}
- const q=queue();if(!q.length)return h+`<div class="card" style="text-align:center"><p class="mut">Nobody left in this pool.</p><p class="mut">This pool is complete. Switch pools or end the auction when ready.</p></div>`+auctionFooter();
- const p=q[S.i%q.length];if(S.bf!=p.id){S.bf=p.id;S.amt=p.base;S.live=false;S.lead=null}
- return h+`<div class="card" style="text-align:center">${stu(p)}<h2 style="margin:10px 0 2px;font-size:28px">${esc(p.name)}</h2><div class="mut">${esc(p.role)}${p.type=='alumni'?' · Alumni':''}${S.pool=='unsold'?' · Unsold, bidding again':''}</div><p>${esc(p.ach)}</p><div class="mut">Base ${inr(p.base)} · ${q.length} left in this pool</div>
-${!S.live?`<div class="row c" style="margin:14px 0"><button class="pri" style="font-size:18px;padding:12px 24px" onclick="S.live=true;render()">▶ Start auction</button></div>${bal()}`:`<div class="mut" style="margin-top:8px">Currently going for</div><div class="row c" style="margin:10px 0"><button onclick="bump(-1)">−</button><div class="amt" id="bidAmt">${inr(S.amt)}</div><button onclick="bump(1)">+</button></div>
-<div class="mut" id="bidShort" style="margin:-4px 0 10px">${L(S.amt)}</div>
-<div class="row c" style="margin-bottom:12px"><span class="mut">Step</span>${[1e5,5e5,1e6,2.5e6,5e6,1e7].map(n=>`<button class="stepb ${S.step==n?'on':''}" data-n="${n}" onclick="setStep(${n})">${sh(n)}</button>`).join('')}</div>
-<div class="row c" style="margin-bottom:10px"><span class="mut">Bidding team</span>${S.teams.map(t=>`<button class="chip lead ${S.lead==t.id?'on':''}" data-t="${t.id}" onclick="setLead('${t.id}')">${esc(t.name)}</button>`).join('')}</div>
-<div class="mut" style="margin-bottom:6px">Tap the winning team to sell</div>
-<div class="grid">${S.teams.map(t=>`<button class="tb" id="tb-${t.id}" ${t.budget<S.amt?'disabled':''} onclick="sell('${t.id}')">${av(t.photo,t.name,'tl')}<b>${esc(t.name)}</b><span class="mut">${L(t.budget)} left</span><span class="after" style="color:var(--ac);font-size:12px">${t.budget>=S.amt?'→ '+L(t.budget-S.amt)+' after buying':'Not enough'}</span></button>`).join('')}</div>`}
-<div class="row c" style="margin-top:12px"><button onclick="skip()">Skip</button><button onclick="undoLast()" ${hasUndo()?'':'disabled'}>↶ Undo last</button>${S.pool!='unsold'?`<button class="danger" onclick="unsold('${p.id}')">Mark unsold</button>`:''}</div></div>`+auctionFooter()};
+ const pend=p=>p.status==='pending';
+ const pills=`<div class="pills"><button class="pill ${S.pool==='all'?'on':''}" onclick="setPool('all')">All <i>${S.players.filter(pend).length}</i></button>${S.tags.map(t=>`<button class="pill ${S.pool===t.id?'on':''}" style="--tc:${esc(t.color)}" onclick="setPool('${t.id}')">${esc(t.name)} <i>${S.players.filter(p=>pend(p)&&(p.tags||[]).includes(t.id)).length}</i></button>`).join('')}<button class="pill ${S.pool==='unsold'?'on':''}" style="--tc:var(--red)" onclick="setPool('unsold')">Unsold <i>${cnt('unsold')}</i></button></div>`;
+ const head=ticker()+pills;
+ if(!S.teams.length)return head+'<div class="card">Add teams on the Home page first.</div>'+auctionFooter();
+ if(S.flash){const p=pl(S.flash),t=tm(p.team);return head+`<div class="soldc"><div class="stamp">SOLD!</div><div class="sold-row"><div class="col">${stu(p)}<b>${esc(p.name)}</b><div class="tags">${categoryH(p)}${ptags(p)}</div></div><div class="to">SOLD&nbsp;TO</div><div class="col" style="--tc:${tcol(t)}">${av(t.photo,t.name,'tl','width:120px;height:120px')}<b>${esc(t.name)}</b></div></div><div class="amt">${inr(p.price)}</div><div class="row c"><button class="danger" onclick="undo('${p.id}')">↶ Undo sale</button><button class="gold big" onclick="nextPlayer()">Next player ▶ <kbd>Enter</kbd></button></div></div>`+auctionFooter()}
+ const q=queue();
+ if(!q.length)return head+`<div class="card" style="text-align:center;padding:30px"><h3>Nobody left in “${esc(poolName(S.pool))}”</h3><p class="mut">This pool is complete. Pick another pool above, or end the auction when ready.</p></div>`+auctionFooter();
+ const idx=S.i%q.length,p=q[idx];if(S.bf!=p.id){S.bf=p.id;S.amt=p.base;S.live=false;S.lead=null}
+ const card=`<div class="pcard">${p.photo?`<img class="phot" decoding="async" src="${esc(p.photo)}" alt="">`:`<div class="phot ph0">${esc((p.name||'?')[0])}</div>`}<span class="lot">LOT ${idx+1} / ${q.length}</span><span class="basep">BASE ${L(p.base)}</span><div class="ovl"><div class="tags">${categoryH(p)}${ptags(p)}</div><div class="nm">${esc(p.name)}</div>${p.ach?`<div class="ach">${esc(p.ach)}</div>`:''}</div></div>`;
+ const acts=`<div class="row c act2"><button onclick="skip()">⏭ Skip <kbd>→</kbd></button><button onclick="undoLast()" ${hasUndo()?'':'disabled'}>↶ Undo last <kbd>Ctrl+Z</kbd></button>${S.pool!=='unsold'?`<button class="danger" onclick="unsold('${p.id}')">✖ Mark unsold <kbd>U</kbd></button>`:''}</div>`;
+ let right;
+ if(!S.live){
+  right=`<div class="bidp"><div class="lbl">${esc(poolName(S.pool))} · ${S.pool==='unsold'?'bidding again':'up next'}</div><div class="lbl" style="margin-top:18px">BASE PRICE</div><div class="amt">${inr(p.base)}</div><div style="margin:22px 0"><button class="gold big" onclick="startBid()">▶ START BIDDING <kbd>Enter</kbd></button></div><div class="lbl">Team purses</div><div class="tgrid2">${S.teams.map(t=>`<div class="card tb" style="--tc:${tcol(t)};margin:0">${av(t.photo,t.name,'tl')}<b>${esc(t.name)}</b><div class="pbar"><i style="--w:${t.start?Math.max(0,Math.min(100,t.budget/t.start*100)):0}%"></i></div><span class="mut">${L(t.budget)} left</span></div>`).join('')}</div>${acts}</div>`;
+ }else{
+  const lb=leadBtn();
+  right=`<div class="bidp"><div class="livetag"><i class="dot"></i> LIVE BIDDING</div><div class="lbl">CURRENT BID</div><div class="bidrow"><button class="rb" onclick="bump(-1)" title="Decrease  (−)">−</button><div class="amt" id="bidAmt">${inr(S.amt)}</div><button class="rb pri" onclick="bump(1)" title="Increase  (+)">+</button></div><div class="short" id="bidShort">${L(S.amt)}</div><div class="row c steps"><span class="mut">Step</span>${[1e5,5e5,1e6,2.5e6,5e6,1e7].map(n=>`<button class="stepb ${S.step==n?'on':''}" data-n="${n}" onclick="setStep(${n})">${sh(n)}</button>`).join('')}</div><div class="lbl" style="margin-top:16px">Bidding team <span style="opacity:.6">(keys 1–9)</span></div><div class="row c" style="margin:8px 0">${S.teams.map((t,i)=>`<button class="chip lead ${S.lead==t.id?'on':''}" style="--tc:${tcol(t)}" data-t="${t.id}" onclick="setLead('${t.id}')">${i<9?(i+1)+' · ':''}${esc(t.name)}</button>`).join('')}</div><div style="margin:12px 0"><button class="gold big" id="sellLead" ${lb.dis?'disabled':''} onclick="sellLead()">${lb.html}</button></div><div class="lbl">…or tap a team to sell</div><div class="tgrid2">${S.teams.map(t=>`<button class="tb" id="tb-${t.id}" style="--tc:${tcol(t)}" ${t.budget<S.amt?'disabled':''} onclick="sell('${t.id}')">${av(t.photo,t.name,'tl')}<b>${esc(t.name)}</b><div class="pbar"><i style="--w:${t.start?Math.max(0,Math.min(100,t.budget/t.start*100)):0}%"></i></div><span class="mut">${L(t.budget)} left</span><span class="after">${t.budget>=S.amt?'→ '+L(t.budget-S.amt)+' after buying':'Not enough'}</span></button>`).join('')}</div>${acts}</div>`;
+ }
+ return head+`<div class="stage">${card}${right}</div>`+auctionFooter();
+};
 
-V.results=()=>{const s=S.players.filter(p=>p.status=='sold').sort((a,b)=>b.price-a.price),M=['🥇','🥈','🥉'],tot=s.reduce((a,p)=>a+p.price,0);
- return `<h2 style="text-align:center">🏆 Auction completed · Leaderboard</h2><div class="row c mut" style="margin-bottom:12px">${s.length} sold · ${L(tot)} total · ${cnt('unsold')} unsold</div><div class="row c" style="margin-bottom:12px"><button onclick="go('home')">⌂ Home</button><button class="pri" onclick="exp()">⬇ Export results to Excel (.xlsx)</button><button class="danger" onclick="resetAuction()">＋ Start another auction</button></div>`+(s.map((p,i)=>{const t=tm(p.team)||{};return `<div class="card row rk"><div class="rank">${M[i]||i+1}</div>${av(p.photo,p.name,'sq')}<div style="flex:1;min-width:120px"><b>${esc(p.name)}</b><div class="mut">${esc(p.role)}${p.type=='alumni'?' · Alumni':''}</div></div><div class="row">${av(t.photo,t.name)}<b>${esc(t.name)}</b></div><div class="price">${L(p.price)}</div></div>`}).join('')||none('Nothing sold yet.'))};
-V.alumni=()=>{const a=S.players.filter(p=>p.type=='alumni');return `<h3>Alumni (${a.length})</h3>`+(a.map(p=>row(p,p.status=='pending'?ctl(p)+`<button onclick="reauc('alumni','${p.id}')">Auction</button><button class="danger" onclick="del('${p.id}')">✕</button>`:'')).join('')||none('Add alumni from the Home page.'))+auctionFooter()};
+V.teams=()=>`<div class="stack">${ticker()}<div class="cols">${S.teams.map(t=>{const ps=S.players.filter(p=>p.team==t.id),spent=ps.reduce((a,p)=>a+p.price,0);return `<div class="card" style="--tc:${tcol(t)};border-top:3px solid var(--tc)"><div class="row" style="flex-wrap:nowrap">${av(t.photo,t.name,'tl')}<div style="flex:1;min-width:0"><h3>${esc(t.name)}</h3><div class="mut">Spent ${inr(spent)} · ${ps.length} player${ps.length==1?'':'s'}</div></div><label class="mut">Balance (₹)<input inputmode="numeric" style="width:150px" value="${ind(t.budget)}" oninput="fmt(this)" onchange="setBal('${t.id}',this.value)"></label></div><div class="pbar" style="margin:10px 0"><i style="--w:${t.start?Math.max(0,Math.min(100,t.budget/t.start*100)):0}%"></i></div>${ps.map(p=>`<div class="trow">${av(p.photo,p.name,'sq')}<div><b>${esc(p.name)}</b><div class="tags">${categoryH(p)}${ptags(p)}</div></div><b class="price">${L(p.price)}</b><span></span><button class="danger" onclick="undo('${p.id}')">Release</button></div>`).join('')||none('No players bought yet.')}</div>`}).join('')||none('No teams yet.')}</div>${auctionFooter()}</div>`;
 
-V.unsold=()=>{const a=S.players.filter(p=>p.status=='unsold');return `<h3>Unsold (${a.length})</h3>`+(a.map(p=>row(p,`<button class="pri" onclick="reauc('unsold','${p.id}')">Bid again</button>`)).join('')||none('No unsold students.'))+auctionFooter()};
+V.unsold=()=>{const a=S.players.filter(p=>p.status==='unsold');return `<div class="card"><h3 class="sh">Unsold (${a.length})</h3>${a.map((p,i)=>srow(p,i,`<button class="gold" onclick="reauc('unsold','${p.id}')">Bid again</button>`)).join('')||none('No unsold players.')}</div>`+auctionFooter()};
 
-V.teams=()=>S.teams.map(t=>{const ps=S.players.filter(p=>p.team==t.id);return `<div class="card"><div class="row">${av(t.photo,t.name)}<b style="flex:1;font-size:17px">${esc(t.name)}</b><label class="mut">Balance (₹)<input inputmode="numeric" style="width:150px" value="${ind(t.budget)}" oninput="fmt(this)" onchange="setBal('${t.id}',this.value)"></label></div><div class="mut" style="margin:6px 0 8px">Spent ${inr(ps.reduce((a,p)=>a+p.price,0))} · ${ps.length} students</div>${ps.map(p=>row(p,`<button class="danger" onclick="undo('${p.id}')">Release</button>`)).join('')}</div>`}).join('')||none('No teams yet.');
+V.results=()=>{
+ const s=S.players.filter(p=>p.status==='sold').sort((a,b)=>b.price-a.price),M=['🥇','🥈','🥉'],tot=s.reduce((a,p)=>a+p.price,0);
+ const pod=s.length?`<div class="podium">${[1,0,2].map(i=>{const p=s[i];if(!p)return '<div></div>';const t=tm(p.team)||{name:''};return `<div class="pod p${i+1}"><div class="medal">${M[i]}</div>${stu(p)}<b>${esc(p.name)}</b><div class="tags c">${categoryH(p)}${ptags(p)}</div><div class="mut">${esc(t.name)}</div><div class="price">${inr(p.price)}</div></div>`}).join('')}</div>`:'';
+ const rest=s.slice(3).map((p,i)=>{const t=tm(p.team)||{};return `<div class="rrow"><div class="rank">${i+4}</div>${av(p.photo,p.name,'sq')}<div><b>${esc(p.name)}</b><div class="tags">${categoryH(p)}${ptags(p)}</div></div><div class="row">${av(t.photo,t.name)}<b>${esc(t.name||'')}</b></div><div class="price">${L(p.price)}</div></div>`}).join('');
+ return `<div class="stack"><div style="text-align:center"><h2 style="font-size:30px">🏆 Auction completed</h2><div class="mut" style="margin:6px 0 14px">${s.length} sold · ${L(tot)} spent · ${cnt('unsold')} unsold</div><div class="row c"><button onclick="go('home')">⌂ Home</button><button class="gold" onclick="exp()">⬇ Export results to Excel</button><button class="danger" onclick="resetAuction()">＋ Start another auction</button></div></div>${pod}${rest?`<div class="card"><h3 class="sh">All results</h3>${rest}</div>`:''}${s.length?'':none('Nothing sold yet.')}</div>`};
 
-const bal=()=>`<div class="grid" style="margin-top:8px">${S.teams.map(t=>`<div class="card tb" style="margin:0">${av(t.photo,t.name,'tl')}<b>${esc(t.name)}</b><span class="mut">${L(t.budget)} left</span></div>`).join('')}</div>`;
-function setAmt(){const v=parseFloat($('ma').value);if(v>=0){S.amt=v;render()}}
-function downloadFile(filename, data, mime='application/octet-stream'){try{const blob=data instanceof Blob?data:new Blob([data],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}catch(e){toast('Could not start download')}}
-function bak(){downloadFile('auction-backup.json',JSON.stringify(S,null,2),'application/json');toast('Backup download started')}
-function rest(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.teams)||!Array.isArray(o.players))throw 0;migrate(o);o.hist=Array.isArray(o.hist)?o.hist:[];S=Object.assign(S,o,{flash:null,lead:null,bf:null,live:false,i:0});EVT=null;render();toast('Backup loaded')}catch(e){toast('Not a valid backup file')}el.value=''};r.readAsText(f)}
-const TH=[['--hd1','Header start'],['--hd2','Header end'],['--ht','Header text'],['--bg','Background'],['--card','Cards'],['--tx','Text'],['--mut','Muted text'],['--bd','Outline'],['--ac','Buttons & accent'],['--gold','Price colour'],['--red','Warning / remove']];
-const DEF={l:{'--hd1':'#1c7a4a','--hd2':'#0e4d30','--ht':'#ffffff','--bg':'#f4f6f2','--card':'#ffffff','--tx':'#18261c','--mut':'#667268','--bd':'#dde3da','--ac':'#1c7a4a','--gold':'#b7791f','--red':'#c0392b'},d:{'--hd1':'#1c7a4a','--hd2':'#0e4d30','--ht':'#ffffff','--bg':'#111815','--card':'#1a241e','--tx':'#e8efe9','--mut':'#9aa89d','--bd':'#2c3a31','--ac':'#2f9f69','--gold':'#e0a944','--red':'#e5675a'}};
-function applyTheme(){const r=document.documentElement.style;TH.forEach(([k])=>S.th&&S.th[k]?r.setProperty(k,S.th[k]):r.removeProperty(k));r.setProperty('--logo-halo-color',S.haloColor||'#70e6a0');r.setProperty('--logo-halo-strength',String(S.haloStrength??18))}
+/* ---- backup, settings, export ---- */
+function downloadFile(filename,data,mime='application/octet-stream'){try{const blob=data instanceof Blob?data:new Blob([data],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}catch(e){toast('Could not start download')}}
+function bak(){downloadFile('auction-backup.json',JSON.stringify(S),'application/json');toast('Backup download started')}
+function rest(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.teams)||!Array.isArray(o.players))throw 0;migrate(o);o.hist=Array.isArray(o.hist)?o.hist:[];S=Object.assign(S,o,{flash:null,lead:null,bf:null,live:false,i:0});S.tags=S.tags||[];EVT=null;HF={tag:'all',q:''};draft.sel=[];render();toast('Backup loaded')}catch(e){toast('Not a valid backup file')}el.value=''};r.readAsText(f)}
+const TH=[['--hd1','Header start'],['--hd2','Header end'],['--ht','Header text'],['--bg','Background'],['--card','Cards'],['--card2','Panels'],['--tx','Text'],['--mut','Muted text'],['--bd','Outline'],['--ac','Buttons & accent'],['--gold','Gold / price'],['--red','Warning / remove']];
+const DEF={'--hd1':'#17368f','--hd2':'#0a1740','--ht':'#ffffff','--bg':'#0a0f1e','--card':'#121a33','--card2':'#19244a','--tx':'#eef2ff','--mut':'#9aa6c7','--bd':'#26335f','--ac':'#2f7bff','--gold':'#f5c542','--red':'#ff5c6c'};
+const PRE={Royal:{},Emerald:{'--hd1':'#14804f','--hd2':'#0b4a2e','--bg':'#0b1411','--card':'#12201a','--card2':'#182b23','--tx':'#e9f4ee','--mut':'#93ab9d','--bd':'#25392f','--ac':'#2fb978','--gold':'#f0c24b','--red':'#ff6b6b'},Crimson:{'--hd1':'#a11d33','--hd2':'#4a0d18','--bg':'#140a0d','--card':'#201116','--card2':'#2c1820','--tx':'#fbeef0','--mut':'#b99aa1','--bd':'#41232c','--ac':'#e0344e','--gold':'#f5c542','--red':'#ff8a8a'},Violet:{'--hd1':'#5b2bd1','--hd2':'#2a1470','--bg':'#0d0a1c','--card':'#171232','--card2':'#211a47','--tx':'#f1edff','--mut':'#a79fcb','--bd':'#32295f','--ac':'#8b5cf6','--gold':'#ffd166','--red':'#ff7a90'},Daylight:{'--hd1':'#2f6bff','--hd2':'#14307a','--ht':'#ffffff','--bg':'#eef1fa','--card':'#ffffff','--card2':'#f2f5ff','--tx':'#121a33','--mut':'#5d6a8f','--bd':'#d5dcf0','--ac':'#2f6bff','--gold':'#c98a00','--red':'#d83a4c'}};
+const lum=h=>{const m=/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h||'');return m?.299*parseInt(m[1],16)+.587*parseInt(m[2],16)+.114*parseInt(m[3],16):0};
+function applyTheme(){const r=document.documentElement.style;TH.forEach(([k])=>S.th&&S.th[k]?r.setProperty(k,S.th[k]):r.removeProperty(k));r.setProperty('--logo-halo-color',S.haloColor||'#70e6a0');r.setProperty('--logo-halo-strength',String(S.haloStrength??18));r.colorScheme=lum((S.th&&S.th['--bg'])||DEF['--bg'])>140?'light':'dark'}
+function setPreset(n){S.th=Object.assign({},PRE[n]);applyTheme();save();openSet()}
 function setHaloColor(v){S.haloColor=v;applyTheme();save()}
 function setHaloStrength(v){S.haloStrength=Number(v);applyTheme();save();const out=$('haloStrengthValue');if(out)out.textContent=v}
 function head(){$('ttl').textContent=S.title||'League Auction'}
 function setC(k,v){S.th=S.th||{};S.th[k]=v;applyTheme();save()}
-function openSet(){const D=DEF[matchMedia('(prefers-color-scheme:dark)').matches?'d':'l'];$('drawer').innerHTML=`<h3>⚙ Settings</h3><label class="mut">Heading</label><input value="${esc(S.title||'League Auction')}" oninput="S.title=this.value;head();save()" style="margin:4px 0 16px"><h3>Colours</h3>${TH.map(([k,n])=>`<div class="cr"><span>${n}</span><input type="color" value="${(S.th&&S.th[k])||D[k]}" oninput="setC('${k}',this.value)"></div>`).join('')}<h3 style="margin-top:18px">League logo</h3><div class="row"><label class="btn" style="flex:1;text-align:center">Upload / change logo<input type="file" accept="image/*" hidden onchange="pic(this,'l')"></label><button class="danger" onclick="removeLogo()" ${S.logo?'':'disabled'}>Remove logo</button></div><h3 style="margin-top:18px">Logo halo</h3><div class="cr"><span>Halo colour</span><input type="color" value="${S.haloColor||'#70e6a0'}" oninput="setHaloColor(this.value)"></div><label class="mut">Halo strength: <b id="haloStrengthValue">${S.haloStrength??18}</b></label><input type="range" min="0" max="40" value="${S.haloStrength??18}" oninput="setHaloStrength(this.value)" style="width:100%;margin:6px 0 14px"><div class="row" style="margin-top:14px"><button onclick="S.th={};S.haloColor='#70e6a0';S.haloStrength=18;applyTheme();save();openSet()">Reset colours</button></div><div class="credit"><div style="font-size:24px;color:var(--ac)">✳</div><b>Cricket League Auction</b><br>Created by Aditya Kamath · V1.4.0<br>AI-assisted development: Claude (Anthropic)<br><a href="mailto:akamath04@proton.me">akamath04@proton.me</a></div>`;$('drawer').classList.add('open');$('drawerBackdrop').classList.add('open')}
-function confetti(){const E=['🎉','🏏','✨','🎊','⭐'];for(let i=0;i<28;i++){const s=document.createElement('span');s.className='cf';s.textContent=E[i%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';s.style.fontSize=16+Math.random()*18+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
-function migrate(o){if(o.u)return;o.u=1;const k=1e5;(o.teams||[]).forEach(t=>{t.budget*=k;t.start*=k});(o.players||[]).forEach(p=>{p.base=(p.base||0)*k;if(p.price!=null)p.price*=k});o.step=(o.step||5)*k;o.amt=0;o.bf=null}
-const ctl=p=>{const g=S.players.filter(x=>x.type==p.type);return `<button onclick="mv('${p.id}',-1)">▲</button><button onclick="mv('${p.id}',1)">▼</button><input class="pos" inputmode="numeric" value="${g.indexOf(p)+1}" onchange="place('${p.id}',this.value)" title="Auction order">`};
-function place(id,pos){const p=pl(id),ix=[],g=[];S.players.forEach((x,i)=>{if(x.type==p.type){ix.push(i);g.push(x)}});g.splice(g.indexOf(p),1);g.splice(Math.max(0,Math.min(g.length,(parseInt(pos)||1)-1)),0,p);ix.forEach((i,j)=>S.players[i]=g[j]);render()}
-function mv(id,d){const g=S.players.filter(x=>x.type==pl(id).type);place(id,g.indexOf(pl(id))+1+d)}
+function openSet(){$('drawer').innerHTML=`<h3 style="margin-bottom:12px">⚙ Settings</h3><label class="lbl">Heading</label><input value="${esc(S.title||'League Auction')}" oninput="S.title=this.value;head();save()" style="margin:6px 0 16px"><label class="lbl">Colour theme</label><div class="presets" style="margin:8px 0 14px">${Object.keys(PRE).map(n=>`<button onclick="setPreset('${n}')">${n}</button>`).join('')}</div><label class="lbl">Fine-tune colours</label>${TH.map(([k,n])=>`<div class="cr"><span>${n}</span><input type="color" value="${(S.th&&S.th[k])||DEF[k]}" oninput="setC('${k}',this.value)"></div>`).join('')}<div class="lbl" style="margin-top:16px">League logo</div><div class="row" style="margin-top:6px"><label class="btn" style="flex:1">Upload / change<input type="file" accept="image/*" hidden onchange="pic(this,'l')"></label><button class="danger" onclick="removeLogo()" ${S.logo?'':'disabled'}>Remove</button></div><div class="cr" style="margin-top:12px"><span>Logo halo colour</span><input type="color" value="${S.haloColor||'#70e6a0'}" oninput="setHaloColor(this.value)"></div><label class="mut">Halo strength: <b id="haloStrengthValue">${S.haloStrength??18}</b></label><input type="range" min="0" max="40" value="${S.haloStrength??18}" oninput="setHaloStrength(this.value)" style="padding:0;margin:6px 0 14px"><div class="lbl" style="margin-top:6px">Keyboard shortcuts</div><p class="mut" style="margin:6px 0 16px;line-height:1.9"><kbd>Enter</kbd> start bidding · sell to bidding team · next player<br><kbd>+</kbd> <kbd>−</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> change the bid<br><kbd>1</kbd>–<kbd>9</kbd> pick the bidding team<br><kbd>U</kbd> unsold · <kbd>→</kbd> skip · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo last</p><div class="credit"><div style="font-size:24px;color:var(--gold)">✳</div><b>Cricket League Auction</b><br>Created by Aditya Kamath · V1.5.0<br>AI-assisted development: Claude (Anthropic)<br><a href="mailto:akamath04@proton.me">akamath04@proton.me</a></div>`;$('drawer').classList.add('open');$('drawerBackdrop').classList.add('open')}
+function confetti(){const E=['🎉','🏏','✨','🎊','⭐'];for(let i=0;i<28;i++){const s=document.createElement('span');s.className='cf';s.textContent=E[i%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';s.style.fontSize=16+Math.random()*18+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}}
 async function exp(){
  try{
   if(typeof XLSX==='undefined')return toast('Excel export library is missing. Run npm install and restart the app.');
   const wb=XLSX.utils.book_new(),Z='[>=10000000]##","##","##","##0;[>=100000]##","##","##0;##,##0',bad='/?*:[]'+String.fromCharCode(92),nm=s=>[...s].filter(c=>!bad.includes(c)).join('').slice(0,31)||'Team';
+  const tn=p=>(p.tags||[]).map(tg).filter(Boolean).map(t=>t.name).join(', ');
   const add=(rows,name,cols)=>{const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{Note:'None'}]);ws['!cols']=cols.map(w=>({wch:w}));const r=XLSX.utils.decode_range(ws['!ref']);for(let R=1;R<=r.e.r;R++)for(let C=0;C<=r.e.c;C++){const a=ws[XLSX.utils.encode_cell({r:R,c:C})];if(a&&a.t=='n')a.z=Z}XLSX.utils.book_append_sheet(wb,ws,name)};
   const sold=S.players.filter(p=>p.status=='sold').sort((a,b)=>b.price-a.price),ps=t=>sold.filter(p=>p.team==t.id);
-  add(S.teams.map(t=>({Team:t.name,'Starting budget (₹)':t.start,'Spent (₹)':ps(t).reduce((a,p)=>a+p.price,0),'Balance (₹)':t.budget,Students:ps(t).length})),'Summary',[24,20,16,16,10]);
-  add(sold.map((p,i)=>({Rank:i+1,Student:p.name,Team:(tm(p.team)||{}).name||'','Amount (₹)':p.price})),'Highest bids',[8,26,24,16]);
-  S.teams.forEach((t,i)=>{const r=ps(t).map(p=>({Student:p.name,'Amount (₹)':p.price}));r.push({Student:'Total','Amount (₹)':r.reduce((a,x)=>a+x['Amount (₹)'],0)});add(r,nm((i+1)+' '+t.name),[28,16])});
-  add(S.players.filter(p=>p.status=='unsold').map(p=>({Student:p.name,Type:p.type=='alumni'?'Alumni':'Student',Speciality:p.role,Achievements:p.ach,'Base price (₹)':p.base})),'Unsold',[26,10,16,30,16]);
+  add(S.teams.map(t=>({Team:t.name,'Starting budget (₹)':t.start,'Spent (₹)':ps(t).reduce((a,p)=>a+p.price,0),'Balance (₹)':t.budget,Players:ps(t).length})),'Summary',[24,20,16,16,10]);
+  add(sold.map((p,i)=>({Rank:i+1,Player:p.name,Category:p.category||'',Tags:tn(p),Team:(tm(p.team)||{}).name||'','Amount (₹)':p.price})),'Highest bids',[8,26,16,26,24,16]);
+  S.teams.forEach((t,i)=>{const r=ps(t).map(p=>({Player:p.name,Category:p.category||'',Tags:tn(p),'Amount (₹)':p.price}));r.push({Player:'Total','Amount (₹)':r.reduce((a,x)=>a+x['Amount (₹)'],0)});add(r,nm((i+1)+' '+t.name),[28,16,26,16])});
+  add(S.players.filter(p=>p.status=='unsold').map(p=>({Player:p.name,Category:p.category||'',Tags:tn(p),Achievements:p.ach,'Base price (₹)':p.base})),'Unsold',[26,16,26,30,16]);
   downloadFile('cricket-auction.xlsx',XLSX.write(wb,{type:'array',bookType:'xlsx'}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
- }catch(e){if(!e||e.code!='declined')toast('Could not export')}
+ }catch(e){toast('Could not export')}
 }
 
+/* ---- render ---- */
 function render(){
- let N={};
- if(S.finished)N={home:'Home',results:'🏆 Results'};
- else if(S.auctionStarted&&S.tab!=='home')N={home:'Home',auction:'Students',alumni:'Alumni',unsold:'Unsold ('+cnt('unsold')+')'};
- else N={home:'Home'};
+ let N={home:'Home'};
+ if(S.finished)N={home:'Home',teams:'Teams',results:'🏆 Results'};
+ else if(S.auctionStarted)N={home:'Home',auction:'🔨 Auction',teams:'Teams',unsold:'Unsold ('+cnt('unsold')+')'};
+ if(S.tab==='results'&&!S.finished)S.tab='home';
+ if(!S.auctionStarted&&!S.finished&&S.tab!=='home')S.tab='home';
+ if(!N[S.tab])S.tab='home';
+ if(S.pool!=='all'&&S.pool!=='unsold'&&!tg(S.pool))S.pool='all';
+ document.body.classList.toggle('cmp',S.tab!=='home');
  $('nav').innerHTML=Object.keys(N).map(k=>`<button class="${S.tab==k?'on':''}" onclick="go('${k}')">${N[k]}</button>`).join('');
- if(S.tab==='results'&&!S.finished)S.tab='home';if(!S.auctionStarted&&!S.finished&&S.tab!=='home')S.tab='home';applyTheme();head();if((S.logo||'')!==lastLogo){lastLogo=S.logo||'';$('logo').innerHTML=S.logo?`<img class="logo" src="${esc(S.logo)}" alt="Logo">`:'<span class="logoph">+ Logo</span>'}$('main').innerHTML=V[S.tab]();$('liveLeaderboard').innerHTML='';histOpen=false;$('lbBtn').hidden=!(S.auctionStarted&&!S.finished&&S.tab!=='home');bumpRev();save();pub();
+ applyTheme();head();
+ if((S.logo||'')!==lastLogo){lastLogo=S.logo||'';$('logo').innerHTML=S.logo?`<img class="logo" src="${esc(S.logo)}" alt="Logo">`:'<span class="logoph">+ Logo</span>'}
+ $('main').innerHTML=V[S.tab]();
+ $('liveLeaderboard').innerHTML='';histOpen=false;$('lbBtn').hidden=!(S.auctionStarted&&!S.finished&&S.tab!=='home');
+ bumpRev();save();pub();
 }
 render();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSet();closeLiveLeaderboard()}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeModal();closeSet();closeLiveLeaderboard();return}
+ const el=document.activeElement,tn=el&&el.tagName;
+ if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA'||e.altKey||e.metaKey)return;
+ if($('modal').innerHTML||$('liveLeaderboard').innerHTML||$('drawer').classList.contains('open'))return;
+ const k=e.key;
+ if(e.ctrlKey){if(k.toLowerCase()==='z'&&S.auctionStarted&&!S.finished){e.preventDefault();undoLast()}return}
+ if(S.tab!=='auction'||S.finished||!S.auctionStarted)return;
+ if(tn==='BUTTON'&&(k==='Enter'||k===' '))return;
+ if(S.flash){if(k==='Enter'){e.preventDefault();nextPlayer()}return}
+ if(!S.live){if(k==='Enter'){e.preventDefault();startBid()}else if(k==='ArrowRight'||k==='n'||k==='N')skip();return}
+ if(k==='+'||k==='='||k==='ArrowUp'){e.preventDefault();bump(1)}
+ else if(k==='-'||k==='_'||k==='ArrowDown'){e.preventDefault();bump(-1)}
+ else if(k>='1'&&k<='9'){const t=S.teams[+k-1];if(t)setLead(t.id,true)}
+ else if(k==='Enter'){e.preventDefault();if(S.lead)sell(S.lead)}
+ else if(k==='u'||k==='U'){const q=queue(),p=q[S.i%q.length];if(p&&S.pool!=='unsold')unsold(p.id)}
+ else if(k==='ArrowRight'||k==='n'||k==='N')skip();
+});
 addEventListener('pagehide',()=>{if(dirty)doSave()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)doSave()});
 setInterval(syncProjBtn,1500);
