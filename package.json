@@ -1,6 +1,6 @@
 {
   "name": "cricket-auction",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "League cricket auction",
   "main": "main.js",
   "scripts": {

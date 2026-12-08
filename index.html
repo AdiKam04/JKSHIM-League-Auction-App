@@ -76,7 +76,7 @@ button.tag{cursor:pointer;display:inline-flex}button.tag.sel{background:var(--tc
 .stage{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:900px){.stage{grid-template-columns:1fr}}
 .pcard{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--gold);background:var(--card);box-shadow:0 18px 50px rgba(0,0,0,.55)}
-.phot{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--card2)}.ph0{display:grid;place-items:center;font-size:120px;font-weight:800;color:var(--mut)}
+.phot{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;object-position:center;background:var(--card2)}.ph0{display:grid;place-items:center;font-size:120px;font-weight:800;color:var(--mut)}
 .lot,.basep{position:absolute;top:12px;font-weight:800;letter-spacing:.08em;font-size:13px;padding:4px 12px;border-radius:99px}
 .lot{left:12px;background:var(--gold);color:#1a1300}.basep{right:12px;background:rgba(5,8,20,.75);border:1px solid var(--gold);color:var(--gold)}
 .ovl{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 16px;background:linear-gradient(transparent,rgba(5,8,20,.94) 62%)}
@@ -95,7 +95,7 @@ button.tag{cursor:pointer;display:inline-flex}button.tag.sel{background:var(--tc
 .soldc{text-align:center;padding:26px;border-radius:20px;border:2px solid var(--gold);background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--ac) 38%,transparent),var(--card) 68%);animation:pop .4s;display:grid;gap:14px;justify-items:center}
 .stamp{font-size:clamp(54px,9vw,110px);font-weight:800;line-height:1;letter-spacing:.1em;color:var(--gold);border:6px solid var(--gold);border-radius:14px;padding:0 26px;transform:rotate(-4deg);animation:stamp .6s cubic-bezier(.2,1.4,.4,1) both;text-shadow:0 0 30px color-mix(in srgb,var(--gold) 50%,transparent)}
 .sold-row{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap}.sold-row .to{letter-spacing:.3em;color:var(--mut);font-weight:700}
-.stu{display:block;width:min(220px,40vw);aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:3px solid var(--gold);box-shadow:0 12px 34px rgba(0,0,0,.5);background:var(--card2)}
+.stu{display:block;width:min(220px,40vw);aspect-ratio:3/4;object-fit:contain;object-position:center;border-radius:16px;border:3px solid var(--gold);box-shadow:0 12px 34px rgba(0,0,0,.5);background:var(--card2)}
 .sold-row .col{display:grid;gap:8px;justify-items:center}.sold-row b{font-size:22px}
 .tick{display:flex;align-items:center;height:38px;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;white-space:nowrap}
 .tick .tl{background:var(--red);color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:0 14px;height:100%;display:flex;align-items:center;flex:none}
@@ -181,7 +181,7 @@ function migrate(o){
 }
 
 /* ---- state, autosave and projector sync ---- */
-let REV=0,rc=0,savedRev=-1,dirty=false,_st=0,PN=0,EVT=null,busy=0,projWin=null,BC=null,histOpen=false,lastLogo=null;
+let REV=0,rc=0,savedRev=-1,dirty=false,_st=0,PN=0,EVT=null,busy=0,projWin=null,BC=null,histOpen=false,lastLogo=null,projectorView='auction';
 try{BC=new BroadcastChannel('auc7')}catch(e){}
 function bumpRev(){REV=Date.now()*1000+(++rc%1000)}
 function doSave(){clearTimeout(_st);if(!dirty&&savedRev===REV)return;dirty=false;try{localStorage.setItem('auc7',JSON.stringify(S));savedRev=REV}catch(e){toast('Storage full – export a backup now')}}
@@ -191,7 +191,7 @@ function pub(){
  const show=!!S.auctionStarted&&!S.finished&&S.tab==='auction';let pid=null;
  if(show&&!S.flash){const q=queue();if(q.length)pid=q[S.i%q.length].id}
  const fp=S.flash?pl(S.flash):null;
- const rec={seq:Date.now()+'.'+(++PN),rev:REV,started:!!S.auctionStarted,finished:!!S.finished,show,pid,pool:S.pool,live:!!S.live,amt:S.amt,lead:S.lead||null,flash:fp?{pid:fp.id,tid:fp.team,price:fp.price}:null,evt:EVT};
+ const rec={seq:Date.now()+'.'+(++PN),rev:REV,started:!!S.auctionStarted,finished:!!S.finished,show,pid,pool:S.pool,live:!!S.live,amt:S.amt,lead:S.lead||null,flash:fp?{pid:fp.id,tid:fp.team,price:fp.price}:null,evt:EVT,view:projectorView};
  try{localStorage.setItem('auc7live',JSON.stringify(rec))}catch(e){}
  try{BC&&BC.postMessage(rec.seq)}catch(e){}
 }
@@ -292,8 +292,8 @@ function askConfirm(msg,yes,label){$('modal').innerHTML=`<div class="lb-overlay"
 function closeModal(){$('modal').innerHTML=''}
 function showHistory(){histOpen=true;const h=[...S.hist].reverse().slice(0,15),last=lastAct();
  $('liveLeaderboard').innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeLiveLeaderboard()"><section class="lb-panel"><div class="row" style="justify-content:space-between"><h2>↶ Auction history</h2><button onclick="closeLiveLeaderboard()">✕ Close</button></div><p class="mut">Recent actions · newest first</p><div class="row" style="margin:10px 0"><button class="pri" onclick="undoLast()" ${last?'':'disabled'}>↶ Undo last action</button></div>${h.map(a=>`<div class="trow" style="grid-template-columns:78px 1fr auto;${a.undone?'opacity:.55':''}"><span class="mut">${new Date(a.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><div>${esc(actText(a))}${a.undone?' <span class="chip">undone</span>':''}</div>${a.undone?'<span></span>':`<button class="danger" onclick="undoAct('${a.id}')" ${a.k==='skip'&&last!==a?'disabled':''}>Undo</button>`}</div>`).join('')||none('No actions yet.')}</section></div>`}
-function showLiveLeaderboard(){const sold=S.players.filter(p=>p.status==='sold').sort((a,b)=>b.price-a.price);$('liveLeaderboard').innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeLiveLeaderboard()"><section class="lb-panel"><div class="row" style="justify-content:space-between"><h2>🏆 Live leaderboard</h2><button onclick="closeLiveLeaderboard()">✕ Close</button></div><p class="mut" style="margin-bottom:10px">Break-time view · auction stays active</p>${sold.slice(0,10).map((p,i)=>`<div class="rrow" style="grid-template-columns:36px 48px 1fr auto auto"><b class="rank">${i+1}</b>${av(p.photo,p.name,'sq')}<div><b>${esc(p.name)}</b><div class="tags">${categoryH(p)}${ptags(p)}</div></div><span>${esc((tm(p.team)||{}).name||'')}</span><b class="price">${L(p.price)}</b></div>`).join('')||none('No players sold yet.')}</section></div>`}
-function closeLiveLeaderboard(){histOpen=false;$('liveLeaderboard').innerHTML=''}
+function showLiveLeaderboard(){projectorView='leaderboard';pub();const sold=S.players.filter(p=>p.status==='sold').sort((a,b)=>b.price-a.price);$('liveLeaderboard').innerHTML=`<div class="lb-overlay" onclick="if(event.target===this)closeLiveLeaderboard()"><section class="lb-panel"><div class="row" style="justify-content:space-between"><h2>🏆 Live leaderboard</h2><button onclick="closeLiveLeaderboard()">✕ Close</button></div><p class="mut" style="margin-bottom:10px">Break-time view · auction stays active</p>${sold.slice(0,10).map((p,i)=>`<div class="rrow" style="grid-template-columns:36px 48px 1fr auto auto"><b class="rank">${i+1}</b>${av(p.photo,p.name,'sq')}<div><b>${esc(p.name)}</b><div class="tags">${categoryH(p)}${ptags(p)}</div></div><span>${esc((tm(p.team)||{}).name||'')}</span><b class="price">${L(p.price)}</b></div>`).join('')||none('No players sold yet.')}</section></div>`}
+function closeLiveLeaderboard(){histOpen=false;$('liveLeaderboard').innerHTML='';if(projectorView!=='auction'){projectorView='auction';pub()}}
 function closeSet(){$('drawer').classList.remove('open');$('drawerBackdrop').classList.remove('open')}
 function removeLogo(){S.logo=null;save();lastLogo='';$('logo').innerHTML='<span class="logoph">+ Logo</span>';toast('Logo removed')}
 
