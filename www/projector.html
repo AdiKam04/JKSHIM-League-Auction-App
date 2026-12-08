@@ -15,7 +15,7 @@ body.idle{cursor:none}
 #pool{margin-left:auto;font-size:clamp(14px,2.6vh,30px);letter-spacing:.2em;opacity:.8;text-transform:uppercase}
 #mn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.85fr);gap:2.2vw;min-height:0}
 #left{min-height:0;position:relative}
-#ph,#phPh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2.2vh;border:.7vh solid var(--ac);box-shadow:0 2vh 6vh rgba(0,0,0,.55);background:rgba(255,255,255,.08)}
+#ph,#phPh{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:2.2vh;border:.7vh solid var(--ac);box-shadow:0 2vh 6vh rgba(0,0,0,.55);background:rgba(255,255,255,.08)}
 #phPh{display:none;place-items:center;font-size:30vh;font-weight:800}
 #mid{display:flex;flex-direction:column;justify-content:center;gap:1.8vh;min-width:0}
 #tag{font-size:clamp(14px,2.8vh,34px);letter-spacing:.35em;color:var(--gold);font-weight:700}
@@ -38,6 +38,12 @@ body.idle{cursor:none}
 #sm{font-size:clamp(16px,3.2vh,40px);opacity:.8;letter-spacing:.12em}
 #mn.splash #left,#mn.splash #mid{display:none}#mn.splash #splash{display:grid}
 #lb{background:rgba(0,0,0,.36);border-radius:2vh;padding:2vh 1.4vw;display:flex;flex-direction:column;min-height:0;border:.3vh solid rgba(255,255,255,.14)}
+#currentTeam{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;flex:1;text-align:center;min-height:0}
+#ctPhoto,#ctInitial{width:min(24vh,70%);height:min(24vh,70%);max-width:220px;max-height:220px;border-radius:50%;object-fit:contain;border:.7vh solid var(--ac);background:rgba(255,255,255,.08);box-shadow:0 0 0 .5vh rgba(255,255,255,.12)}
+#ctInitial{display:grid;place-items:center;font-size:9vh;font-weight:900}
+#ctName{font-size:clamp(22px,4.8vh,64px);font-weight:900;overflow-wrap:anywhere}
+#ctSub{font-size:clamp(13px,2.3vh,28px);letter-spacing:.16em;opacity:.75}
+#lb.leaderboard #currentTeam{display:none}#lb:not(.leaderboard) #lbl{display:none}
 #lb h2{font-size:clamp(16px,3.2vh,40px);margin-bottom:1.4vh;letter-spacing:.08em}
 #lbl{list-style:none;display:flex;flex-direction:column;gap:1vh;overflow:hidden}
 #lbl li{display:grid;grid-template-columns:3.4vh 6vh minmax(0,1fr) auto;align-items:center;gap:.8vw;padding:.8vh .6vw;background:rgba(255,255,255,.07);border-radius:1.2vh}
@@ -54,7 +60,7 @@ body.idle{cursor:none}
 #soldOv .big{color:var(--gold);text-shadow:0 0 5vh rgba(224,169,68,.7)}
 #unOv .big{color:#ff9a8f}
 .ovrow{display:flex;align-items:center;justify-content:center;gap:3vw;margin:2vh 0 1vh}
-.ovrow .p{height:34vh;aspect-ratio:3/4;object-fit:cover;border-radius:2vh;border:.6vh solid var(--ac);box-shadow:0 2vh 6vh rgba(0,0,0,.5)}
+.ovrow .p{height:34vh;aspect-ratio:3/4;object-fit:contain;object-position:center;border-radius:2vh;border:.6vh solid var(--ac);box-shadow:0 2vh 6vh rgba(0,0,0,.5)}
 #unOv .p{filter:grayscale(1);opacity:.85}
 .ovrow .t{width:20vh;height:20vh;display:block;margin:0 auto;border-radius:50%;object-fit:cover;border:.8vh solid var(--ac);box-shadow:0 0 0 .6vh rgba(255,255,255,.2)}
 .ph{display:grid;place-items:center;font-weight:800;font-size:8vh;background:rgba(255,255,255,.1)}
@@ -83,7 +89,7 @@ body.idle{cursor:none}
    <div id="leadBox"><img id="lt" alt="" style="display:none"><div id="ltp">?</div><div><div class="k">BIDDING TEAM</div><div id="ln"></div></div></div>
   </section>
   <section id="splash"><img id="sl" alt="" style="display:none"><div id="st"></div><div id="sm"></div></section>
-  <aside id="lb"><h2>🏆 HIGHEST BIDS</h2><ol id="lbl"></ol></aside>
+  <aside id="lb"><h2 id="lbTitle">🔨 CURRENTLY BIDDING</h2><div id="currentTeam"><div id="ctInitial">?</div><img id="ctPhoto" alt="" style="display:none"><div id="ctName">Awaiting bids…</div><div id="ctSub">No team selected</div></div><ol id="lbl"></ol></aside>
  </main>
 </div>
 <div id="soldOv" class="ov"></div><div id="unOv" class="ov"></div>
@@ -130,10 +136,20 @@ function setLead(t){
  if(t&&t.photo){im.src=t.photo;im.style.display='block';pp.style.display='none'}else{im.style.display='none';pp.style.display='grid';pp.textContent=t?(t.name||'?')[0]:'?'}
  $('ln').textContent=t?t.name:'Awaiting bids…';
 }
+function currentTeam(){
+ const t=Lv&&Lv.live&&!Lv.flash&&Lv.lead?T(Lv.lead):null;
+ const im=$('ctPhoto'),initial=$('ctInitial');
+ if(t&&t.photo){im.src=t.photo;im.style.display='block';initial.style.display='none'}
+ else{im.style.display='none';initial.style.display='grid';initial.textContent=t?(t.name||'?')[0]:'?'}
+ $('ctName').textContent=t?t.name:'Awaiting bids…';
+ $('ctSub').textContent=t?('CURRENT BID · '+Ls(Lv.amt)):'No team selected';
+}
 function board(){
+ const leaderboard=!!(Lv&&Lv.view==='leaderboard');$('lb').classList.toggle('leaderboard',leaderboard);$('lbTitle').textContent=leaderboard?'🏆 LIVE LEADERBOARD':'🔨 CURRENTLY BIDDING';
+ currentTeam();
  const fin=Lv&&Lv.finished;
  const top=((S&&S.players)||[]).filter(p=>p.status==='sold').sort((a,b)=>b.price-a.price).slice(0,fin?10:6);
- const sig=top.map(p=>p.id+':'+p.price+':'+p.team).join('|')+(fin?'F':'');
+ const sig=top.map(p=>p.id+':'+p.price+':'+p.team).join('|')+(fin?'F':'')+(leaderboard?'L':'A');
  if(sig===lbSig)return;lbSig=sig;
  $('lbl').innerHTML=top.map((p,i)=>{const t=T(p.team)||{};return `<li><span class="rk">${i+1}</span>${p.photo?`<img src="${esc(p.photo)}" alt="">`:`<div class="tp">${ini(p)}</div>`}<div><b>${esc(p.name)}</b><small>${esc(t.name||'')}</small></div><span class="pr">${Ls(p.price)}</span></li>`}).join('')||'<li class="empty">No sales yet</li>';
 }
