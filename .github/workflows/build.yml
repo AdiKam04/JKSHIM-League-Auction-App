@@ -19,7 +19,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - run: npm install
+      - run: npm run validate:release
       - run: npm run dist:win
 
       - uses: actions/upload-artifact@v7
@@ -38,7 +39,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - run: npm install
+      - run: npm run validate:release
       - run: npm run dist:win:store
 
       - uses: actions/upload-artifact@v7
@@ -57,7 +59,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - run: npm install
+      - run: npm run validate:release
       - run: npm run dist:linux
 
       - uses: actions/upload-artifact@v7
@@ -78,7 +81,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - run: npm install
+      - run: npm run validate:release
       - run: npm run dist:mac
 
       - uses: actions/upload-artifact@v7

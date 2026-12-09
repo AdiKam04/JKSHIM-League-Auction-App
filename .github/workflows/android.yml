@@ -40,7 +40,7 @@ jobs:
           log-accepted-android-sdk-licenses: false
   
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Copy SheetJS into Android web assets
         run: mkdir -p www/vendor && cp node_modules/xlsx/dist/xlsx.full.min.js www/vendor/xlsx.full.min.js
