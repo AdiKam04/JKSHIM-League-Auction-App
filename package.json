@@ -1,6 +1,6 @@
 {
   "name": "cricket-auction",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "League cricket auction",
   "main": "main.js",
   "scripts": {
@@ -9,11 +9,15 @@
     "dist:win": "electron-builder --win --publish never",
     "dist:linux": "electron-builder --linux --publish never",
     "dist:mac": "electron-builder --mac --publish never",
-    "dist:win:store": "electron-builder --win appx --x64 --publish never"
+    "dist:win:store": "electron-builder --win appx --x64 --publish never",
+    "validate:release": "node scripts/validate-release.js",
+    "postinstall": "electron-builder install-app-deps",
+    "test:syntax": "node scripts/validate-release.js"
   },
   "dependencies": {
     "@capacitor/core": "^7.6.11",
-    "xlsx": "0.18.5"
+    "xlsx": "0.18.5",
+    "better-sqlite3": "^12.4.1"
   },
   "devDependencies": {
     "@capacitor/android": "^7.6.11",
@@ -27,6 +31,7 @@
     "artifactName": "CricketAuction.${ext}",
     "files": [
       "main.js",
+      "preload.js",
       "index.html",
       "projector.html",
       "package.json"
@@ -37,7 +42,10 @@
       "publisherDisplayName": "Adik04",
       "displayName": "Cricket Player Auction (JKSHIM)",
       "applicationId": "CricketPlayerAuctionJKSHIM"
-    }
+    },
+    "asarUnpack": [
+      "**/better-sqlite3/**"
+    ]
   },
   "author": "Aditya Kamath",
   "license": "MIT",

@@ -8,7 +8,7 @@
 html,body{height:100%;overflow:hidden;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 body{background:radial-gradient(120% 90% at 18% 0%,var(--hd1) 0%,var(--hd2) 38%,#050806 86%)}
 body.idle{cursor:none}
-#stage{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);padding:2.2vh 3vw 3vh;gap:2vh}
+#stage{height:100%;display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);align-content:stretch;padding:2.2vh 3vw 3vh;gap:1vh;min-height:0}
 #hd{display:flex;align-items:center;gap:2vw;min-height:9vh}
 #lg{height:11vh;max-width:22vw;object-fit:contain;display:none;filter:drop-shadow(0 0 calc(var(--hs)*.1vh) var(--halo))}
 #ttl{font-size:clamp(22px,5vh,64px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 .3vh 1.5vh rgba(0,0,0,.5)}
@@ -68,16 +68,31 @@ body.idle{cursor:none}
 .ovs{font-size:clamp(14px,2.8vh,34px);letter-spacing:.3em;opacity:.8;margin:1.4vh 0}
 .ovp{font-size:clamp(40px,11vh,160px);font-weight:900;color:var(--gold);margin-top:1vh}
 .cf{position:fixed;top:-8vh;pointer-events:none;animation:fall linear forwards;z-index:11}
-#hint{position:fixed;left:50%;bottom:1.6vh;transform:translateX(-50%);font-size:1.8vh;opacity:.7;background:rgba(0,0,0,.5);padding:.6vh 1.4vw;border-radius:99px;transition:opacity .6s;z-index:20}
+#liveMeta{display:flex;justify-content:space-between;align-items:center;gap:2vw;padding:.5vh 1.2vw;color:#fff;font-size:2vh;min-height:4vh;min-width:0;background:rgba(0,0,0,.22);border-radius:1vh}#purseTicker{display:flex;align-items:center;gap:2vw;overflow:hidden;white-space:nowrap;min-width:0;flex:1}#purseTicker span{opacity:.9;flex:none}#recentSales{display:flex;align-items:stretch;min-width:0;height:4.2vh;overflow:hidden;white-space:nowrap;color:#fff;background:rgba(8,18,35,.78);border:1px solid rgba(255,255,255,.12);border-radius:.8vh;font-size:1.65vh}#recentSales .sales-label{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex:none;padding:0 1.1vw;background:var(--red);font-size:1.45vh;font-weight:900;letter-spacing:.12em}#recentSales .sales-track{position:relative;display:block;flex:1;min-width:0;overflow:hidden}#recentSales .sales-run{position:absolute;left:0;top:0;height:100%;width:max-content;display:flex;align-items:center;gap:3vw;padding-left:1.5vw;animation:projector-mq var(--sales-speed,30s) linear infinite}#recentSales .sales-run span{display:inline-flex;align-items:center;gap:.45vw;flex:none}#recentSales .sales-run em{color:var(--gold);font-style:normal;font-weight:800}#nextPlayerPreview{padding:.3vh 1.2vw;text-align:right;font-size:1.5vh;color:rgba(255,255,255,.72);min-height:2.4vh}#projectorTimer{flex:none}#projectorTimer{font-weight:900;color:var(--gold);font-size:2.5vh;white-space:nowrap}#hint{position:fixed;left:50%;bottom:1.6vh;transform:translateX(-50%);font-size:1.8vh;opacity:.7;background:rgba(0,0,0,.5);padding:.6vh 1.4vw;border-radius:99px;transition:opacity .6s;z-index:20}
+@keyframes projector-mq{to{transform:translateX(-50%)}}
 @keyframes stamp{0%{transform:scale(3) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
 @keyframes fade{from{opacity:0}}
 @keyframes fall{to{transform:translateY(115vh) rotate(600deg)}}
 @keyframes tick{0%{transform:scale(1.12)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Alignment hardening for uploaded logos, team photos and text placeholders */
+#hd{min-width:0;align-items:center}
+#lg{display:block;width:auto;height:11vh;max-width:22vw;object-fit:contain;object-position:50% 50%;flex:0 1 auto}
+#ttl{min-width:0;overflow-wrap:anywhere;line-height:1.08}
+#ph,#phPh{object-position:50% 50%;margin:0}
+#phPh{display:none;place-items:center;text-align:center;line-height:1;padding:0}
+#lt,#ltp,#ctPhoto,#ctInitial{display:block;object-position:50% 50%;margin:0}
+#ltp,#ctInitial{display:grid;place-items:center;text-align:center;line-height:1;padding:0;overflow:hidden}
+#ctPhoto{object-fit:cover}
+#lbl img,#lbl .tp{display:grid;place-items:center;text-align:center;line-height:1;object-position:50% 50%;overflow:hidden}
+@media(max-aspect-ratio:4/3){#mn{gap:1.2vw}#lb{padding:1.4vh 1vw}}
+
 </style></head>
 <body>
 <div id="stage">
  <header id="hd"><img id="lg" alt=""><div id="ttl">League Auction</div><div id="pool"></div></header>
+ <div id="liveMeta"><div id="purseTicker"></div><div id="projectorTimer"></div></div><div id="recentSales"></div><div id="nextPlayerPreview"></div>
  <main id="mn" class="splash">
   <section id="left"><img id="ph" alt=""><div id="phPh"></div></section>
   <section id="mid">
@@ -155,8 +170,9 @@ function board(){
 }
 function draw(){
  const l=Lv;
- if(!S||!l){splash('Waiting for the auction…','');board();return}
- const pid=l.flash?l.flash.pid:l.pid,p=l.show&&pid?P(pid):null;
+ if(!S||!l){splash('Waiting for the auction…','');board();$('purseTicker').innerHTML='';$('projectorTimer').textContent='';$('recentSales').innerHTML='';$('nextPlayerPreview').textContent='';return}
+ const pid=l.flash?l.flash.pid:l.pid; $('purseTicker').innerHTML=(l.teams||[]).map(t=>`<span>${t.photo?`<img src="${esc(t.photo)}" alt="" style="width:2.5vh;height:2.5vh;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:.4vw">`:''}<b>${esc(t.name)}</b> · ${Ls(t.budget)} left</span>`).join('');$('projectorTimer').textContent=l.timer&&l.timer.enabled?((l.timer.endsAt?Math.max(0,Math.ceil((l.timer.endsAt-Date.now())/1000)):l.timer.remaining)+'s'):'';const recent=(S.hist||[]).filter(a=>a.k==='sale'&&!a.undone).sort((a,b)=>b.t-a.t).slice(0,8);const sales=recent.map(a=>{const x=P(a.pid);return `<span>🏏 <b>${esc(x?x.name:'Player')}</b> → ${esc((T(a.tid)||{}).name||'')} <em>${Ls(a.price)}</em></span>`}).join('');$('recentSales').innerHTML=recent.length?`<div class="sales-label">LATEST SALES</div><div class="sales-track"><div class="sales-run" style="--sales-speed:${Math.max(20,recent.length*7)}s">${sales}${sales}</div></div>`:'';const next=(S.players||[]).find(x=>x.status==='pending'&&x.id!==pid);$('nextPlayerPreview').textContent=next?'NEXT PLAYER · '+next.name:'';
+ const p=l.show&&pid?P(pid):null;
  $('pool').textContent=l.show&&!l.flash?(l.pool==='all'?'All players':l.pool==='unsold'?'Unsold round':((S.tags||[]).find(t=>t.id===l.pool)||{name:''}).name):'';
  if(p){
   $('mn').classList.remove('splash');
@@ -190,7 +206,7 @@ function confetti(){const E=['🎉','🏏','✨','🎊','⭐'];for(let i=0;i<44;
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 addEventListener('storage',e=>{if(e.key===null||e.key===LK||e.key===KEY)sync()});
 try{new BroadcastChannel('auc7').onmessage=()=>sync()}catch(e){}
-setInterval(sync,1000);
+setInterval(sync,1000);setInterval(()=>{if(Lv&&Lv.timer&&Lv.timer.enabled&&$('projectorTimer'))$('projectorTimer').textContent=(Lv.timer.endsAt?Math.max(0,Math.ceil((Lv.timer.endsAt-Date.now())/1000)):Lv.timer.remaining)+'s'},250);
 addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')fs()});
 addEventListener('dblclick',fs);
 let it=0;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),2500)});
