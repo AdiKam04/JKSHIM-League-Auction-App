@@ -38,8 +38,6 @@ An offline-capable desktop application for managing cricket player auctions for 
 - Android
 - MS Store Link: https://apps.microsoft.com/detail/9P5NKQP0VDCH?hl=en-us&gl=IN&ocid=pdpshare
 
-Android CI builds a debug APK using the Capacitor workflow. It is not a signed production Play Store bundle.
-
 ## Projector
 
 Use the **Projector** control in the application. Electron opens it on a second display when available. Browser use requires allowing pop-ups and moving the projector window to the presentation screen. The projector uses the same local auction session and is intended to run on the same computer/browser profile.
